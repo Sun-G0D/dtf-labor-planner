@@ -89,7 +89,14 @@ export function NumberField({ value, onValue, min = 0, max, label, invalid, clas
         setBad(false);
       }}
       onKeyDown={(e) => {
-        if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
+        // Enter finishes typing. Inside a form it also submits it (like any text box).
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const input = e.currentTarget;
+          const form = input.form;
+          input.blur();
+          form?.requestSubmit();
+        }
       }}
     />
   );

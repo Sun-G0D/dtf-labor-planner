@@ -14,8 +14,15 @@ Picks up from `PLAN.md` (approved by Evan 2026-12-20). Update this file at every
 - [x] 2. storage (`src/storage/`), Backup → Restore test
 - [x] 3. screens (Plan, Sales history, Settings, print view; import panel comes in stage 4)
 - [x] 4. import (`src/import/`, draft) + stand-in samples (`npm run samples`)
-- [ ] 5. i18n polish
-- [ ] 6. Done check + browser walkthrough + `CLAUDE.md`
+- [x] 5. i18n polish (translation tests, Spanish checked at 375px, nav fits in Spanish)
+- [x] 6. Done check + browser walkthrough + `CLAUDE.md` (2026-12-20)
+
+## Status: version 1 complete — waiting on
+1. A real Toast export (put it in `samples/real/`, never commit it) → rewrite `src/import/` only.
+2. Net vs. gross sales confirmation from the kitchen manager.
+3. The kitchen manager's real section percentages (Settings page; placeholders are tagged).
+4. Native-speaker review of `src/i18n/es.ts` (word choices listed at the top of the file).
+5. Evan's go-ahead before any hosting/deploy or pushing to a remote.
 
 ## Notes for the next session
 - Forecast = average of the most recent N same-weekdays found in stored history *before* the date
@@ -32,6 +39,18 @@ Picks up from `PLAN.md` (approved by Evan 2026-12-20). Update this file at every
 - Hourly blocks for peak scheduling (data model already uses a list of blocks).
 - Smarter forecasting (swap `forecastDay` in `src/calc/forecast.ts`).
 - Forecast vs. actual comparison (forecasts are stored with each saved plan).
+
+## Verified by hand in Chrome (2026-12-20, dev server)
+Import four-weeks.csv → forecast "avg of 4 Mondays" + hourly split → edit/reset cells → training/extras until
+OK → Close → Over → Spanish → save → reload (language and plan kept) → move week → reopen from saved list.
+Also: re-import shows replaced dates; bad-rows.csv lists rows and imports nothing; 375px layout in both languages;
+print layout (simulated by applying the print CSS on screen, not via a real print dialog).
+NOT clicked in the browser: Backup download / Restore (covered by the round-trip unit test), Settings save.
+
+## Known rough edges
+- Tab from an edited cell goes to its ↺ reset button before the next cell (keeps reset keyboard-reachable).
+- Holidays (e.g. Dec 24/25) forecast like normal days; the manager overrides them.
+- Main bundle ~310 KB (93 KB gzipped); SheetJS (~357 KB) loads only when importing.
 
 ## Open questions
 - Which Toast sales figure (net or gross) matches the kitchen manager's spreadsheet? Field is `sales` throughout.

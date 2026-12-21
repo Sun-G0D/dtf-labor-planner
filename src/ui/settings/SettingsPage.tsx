@@ -255,6 +255,26 @@ export function SettingsPage() {
         </button>
       </section>
 
+      <section className="card actions">
+        <button
+          type="button"
+          className="btn btn-danger-outline"
+          onClick={async () => {
+            const ok = await confirm({
+              message: t('settings.restoreDefaults.confirm'),
+              confirmLabel: t('settings.restoreDefaults'),
+              danger: true,
+            });
+            if (ok) {
+              setDraft(defaultSettings());
+              toast(t('settings.restoreDefaults.done'));
+            }
+          }}
+        >
+          {t('settings.restoreDefaults')}
+        </button>
+      </section>
+
       <section className="card actions sticky-actions">
         {dirty && <span className="badge badge-status-changed">{t('settings.unsaved')}</span>}
         <button
@@ -274,23 +294,6 @@ export function SettingsPage() {
         </button>
         <button type="button" className="btn" disabled={!dirty} onClick={() => setDraft(structuredClone(settings))}>
           {t('settings.discard')}
-        </button>
-        <button
-          type="button"
-          className="btn btn-danger-outline"
-          onClick={async () => {
-            const ok = await confirm({
-              message: t('settings.restoreDefaults.confirm'),
-              confirmLabel: t('settings.restoreDefaults'),
-              danger: true,
-            });
-            if (ok) {
-              setDraft(defaultSettings());
-              toast(t('settings.restoreDefaults.done'));
-            }
-          }}
-        >
-          {t('settings.restoreDefaults')}
         </button>
       </section>
     </div>
