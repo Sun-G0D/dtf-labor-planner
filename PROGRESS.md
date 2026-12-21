@@ -22,7 +22,9 @@ Picks up from `PLAN.md` (approved by Evan 2026-12-20). Update this file at every
 2. Net vs. gross sales confirmation from the kitchen manager.
 3. The kitchen manager's real section percentages (Settings page; placeholders are tagged).
 4. Native-speaker review of `src/i18n/es.ts` (word choices listed at the top of the file).
-5. Evan's go-ahead before any hosting/deploy or pushing to a remote.
+5. (Done 2026-12-20) Hosted on GitHub Pages: https://sun-g0d.github.io/dtf-labor-planner/
+   Public repo https://github.com/Sun-G0D/dtf-labor-planner (Evan chose public, as-is, incl. BUILD_BRIEF.md).
+   Every push to main runs tests + build and redeploys. Still ask Evan before pushing.
 
 ## Notes for the next session
 - Forecast = average of the most recent N same-weekdays found in stored history *before* the date
