@@ -62,5 +62,10 @@ as CSV or .xlsx (first sheet that has those headers). The fake files in
 
 ## Hosting
 
-`npm run build` produces static files in `dist/` that work from any folder
-(for example GitHub Pages). Hosting never receives sales data: it stays in each browser.
+Live site: https://sun-g0d.github.io/dtf-labor-planner/
+
+Every push to `main` runs the tests and, if they pass, rebuilds and publishes the site
+(`.github/workflows/deploy.yml`). Hosting never receives sales data: it stays in each browser.
+
+**Each device has its own data.** A new phone or computer opens the app empty. To move data:
+Sales history → Download backup on the old device, then Restore from a backup file on the new one.
