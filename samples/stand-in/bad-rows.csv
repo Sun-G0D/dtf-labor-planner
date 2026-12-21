@@ -1,0 +1,5 @@
+date,hour,sales,order_type
+2026-12-14,11,100.00,Dine In
+12/14/2026,11,50,To Go
+2026-12-14,24,50,To Go
+2026-12-14,12,abc,Dine In

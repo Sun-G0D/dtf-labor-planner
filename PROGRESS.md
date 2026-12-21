@@ -13,7 +13,7 @@ Picks up from `PLAN.md` (approved by Evan 2026-12-20). Update this file at every
 - [x] 1. calc + forecast, with tests (`src/calc/`)
 - [x] 2. storage (`src/storage/`), Backup → Restore test
 - [x] 3. screens (Plan, Sales history, Settings, print view; import panel comes in stage 4)
-- [ ] 4. import (`src/import/`, draft) + stand-in samples
+- [x] 4. import (`src/import/`, draft) + stand-in samples (`npm run samples`)
 - [ ] 5. i18n polish
 - [ ] 6. Done check + browser walkthrough + `CLAUDE.md`
 

@@ -1,4 +1,5 @@
 import { useI18n } from '../../i18n';
+import { ImportPanel } from './ImportPanel';
 import { ManualEntry } from './ManualEntry';
 import { StoredDates } from './StoredDates';
 import { ImportsList } from './ImportsList';
@@ -10,6 +11,7 @@ export function HistoryPage() {
     <div className="history-page">
       <h1>{t('history.title')}</h1>
       <p className="notice notice-info">{t('history.deviceNote')}</p>
+      <ImportPanel />
       <ManualEntry />
       <StoredDates />
       <ImportsList />
