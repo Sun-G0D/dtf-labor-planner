@@ -71,13 +71,18 @@ export interface DailySales {
   importId?: string;
 }
 
-/** Hourly sales rows, from imports only. AM/PM suggestions read only these. */
-export interface HourlySales {
-  date: ISODate;
+/** One hourly row inside a HourlyDay. */
+export interface HourlyRow {
   hour: number;
   sales: number;
   orderType?: string;
+}
+
+/** All hourly sales rows for one date, from imports only. AM/PM suggestions read only these. */
+export interface HourlyDay {
+  date: ISODate;
   importId: string;
+  rows: HourlyRow[];
 }
 
 export interface ImportRecord {

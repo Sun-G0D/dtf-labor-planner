@@ -11,7 +11,7 @@ Picks up from `PLAN.md` (approved by Evan 2026-12-20). Update this file at every
 ## Stages
 - [x] 0. Scaffold: git, Vite + React + TS config, `.gitignore` (incl. `samples/real/`)
 - [x] 1. calc + forecast, with tests (`src/calc/`)
-- [ ] 2. storage (`src/storage/`), Backup → Restore test
+- [x] 2. storage (`src/storage/`), Backup → Restore test
 - [ ] 3. screens
 - [ ] 4. import (`src/import/`, draft) + stand-in samples
 - [ ] 5. i18n polish
@@ -36,3 +36,8 @@ Picks up from `PLAN.md` (approved by Evan 2026-12-20). Update this file at every
 ## Open questions
 - Which Toast sales figure (net or gross) matches the kitchen manager's spreadsheet? Field is `sales` throughout.
 - Real Toast export layout — waiting for a sample.
+
+## Storage notes (stage 2)
+- IndexedDB database `dtf-labor-planner`, stores: settings, daily, hourly (one record per date), imports, plans (key = weekStart).
+- Each date has one source; newest wins. Import replaces any stored date it contains; a typed total replaces imported data incl. hourly rows.
+- Backup file format: `{ format: "dtf-labor-planner-backup", schemaVersion: 1, exportedAt, data }`. Restore replaces everything in one transaction.
