@@ -1,0 +1,19 @@
+import { useI18n } from '../../i18n';
+import { ManualEntry } from './ManualEntry';
+import { StoredDates } from './StoredDates';
+import { ImportsList } from './ImportsList';
+import { BackupRestore } from './BackupRestore';
+
+export function HistoryPage() {
+  const { t } = useI18n();
+  return (
+    <div className="history-page">
+      <h1>{t('history.title')}</h1>
+      <p className="notice notice-info">{t('history.deviceNote')}</p>
+      <ManualEntry />
+      <StoredDates />
+      <ImportsList />
+      <BackupRestore />
+    </div>
+  );
+}
