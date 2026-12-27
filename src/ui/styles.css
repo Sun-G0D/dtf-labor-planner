@@ -302,6 +302,50 @@ input[type='text'], input[type='date'], select {
 .toast { background: #1f2328; color: #fff; padding: 0.6rem 1rem; border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); max-width: 32rem; }
 .toast-error { background: var(--over); }
 
+/* ---------- Tutorial ---------- */
+.header-tools { display: flex; align-items: center; gap: 0.5rem; flex: 0 0 auto; }
+.tutorial-btn { min-height: 40px; min-width: 40px; color: var(--accent); border-color: var(--accent); }
+@media (max-width: 559px) {
+  .tutorial-btn-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+.tutorial-invite > div { flex: 1 1 18rem; }
+.practice-banner { margin: 0; padding: 0.2rem 0.75rem; text-align: center; font-size: 0.82rem; font-weight: 700; background: #5b3cc4; color: #fff; }
+.in-tour { padding-bottom: 60vh; }
+
+.tour-dim { position: fixed; inset: 0; z-index: 80; background: rgba(15, 20, 25, 0.55); }
+.tour-ring { position: fixed; z-index: 81; pointer-events: none; border: 3px solid #ffb020; border-radius: 8px; }
+.app-root[data-tour-meter='true'] .meter { z-index: 81; }
+.tour-card {
+  position: fixed; z-index: 82; width: min(25rem, calc(100vw - 16px)); max-height: min(60vh, 34rem);
+  display: flex; flex-direction: column; background: #fff; border-radius: var(--radius); padding: 0.6rem 0.9rem 0.75rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+.tour-card-big { width: min(32rem, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow-y: auto; display: block; }
+.tour-card h2:focus { outline: none; }
+.tour-top { display: flex; align-items: center; gap: 0.5rem; }
+.tour-where { flex: 1; display: flex; flex-direction: column; font-size: 0.85rem; line-height: 1.25; }
+.tour-top .segmented button { min-height: 36px; min-width: 40px; padding: 0.2rem 0.5rem; font-size: 0.85rem; }
+.tour-progress { flex: 0 0 auto; height: 5px; border-radius: 3px; background: #eef1f4; margin: 0.45rem 0 0.6rem; overflow: hidden; }
+.tour-progress div { height: 100%; background: var(--accent); }
+.tour-body { overflow-y: auto; min-height: 0; }
+.tour-fold { display: none; }
+@media (max-width: 699px) {
+  .tour-fold { display: inline-flex; }
+  .is-folded .tour-text, .is-folded .tour-legend { display: none; }
+}
+.tour-task { background: var(--accent-soft); border: 1px solid #b6d3f2; border-radius: 8px; padding: 0.5rem 0.65rem; margin: 0.5rem 0; }
+.tour-task.is-done { background: var(--ok-bg); border-color: #9bd8a9; color: var(--ok); }
+.tour-legend { list-style: none; padding: 0; margin: 0.5rem 0; display: grid; gap: 0.35rem; }
+.tour-legend li { display: flex; align-items: center; gap: 0.5rem; }
+.tour-legend .status-pill { min-height: 30px; padding: 0.1rem 0.55rem; font-size: 0.85rem; min-width: 6rem; }
+.tour-buttons { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.6rem; flex: 0 0 auto; }
+.tour-to-menu { margin-right: auto; }
+.tour-lang-label { font-weight: 600; font-size: 0.9rem; margin-top: 0.9rem; }
+.tour-menu-start { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tour-chapters { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+.tour-chapters .btn { width: 100%; justify-content: space-between; text-align: left; }
+.tour-chapters .muted { flex: 0 0 auto; }
+
 /* ---------- Print ---------- */
 @media print {
   @page { size: landscape; margin: 10mm; }

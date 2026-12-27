@@ -2,10 +2,9 @@ import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { I18nProvider, useI18n } from './i18n';
 import { openIdbStorage, type AppStorage } from './storage';
-import { AppDataProvider } from './ui/AppData';
 import { ConfirmProvider } from './ui/common/Confirm';
 import { ToastProvider } from './ui/common/Toast';
-import { App } from './ui/App';
+import { TutorialHost } from './ui/tutorial/TutorialHost';
 import './ui/styles.css';
 
 function Root() {
@@ -18,11 +17,7 @@ function Root() {
   if (error) return <p className="boot-message">{t('common.error', { message: error })}</p>;
   const loading = <p className="boot-message">{t('common.loading')}</p>;
   if (!storage) return loading;
-  return (
-    <AppDataProvider storage={storage} fallback={loading}>
-      <App />
-    </AppDataProvider>
-  );
+  return <TutorialHost storage={storage} loading={loading} />;
 }
 
 createRoot(document.getElementById('root')!).render(

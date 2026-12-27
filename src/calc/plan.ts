@@ -8,6 +8,7 @@ import type {
   WeekPlan,
 } from '../model';
 import { budgetFor, type WeekBudget } from './budget';
+import { carryOverCombined } from './departments';
 import { weekDates, weekday } from './dates';
 import { forecastDay, type DailyHistory } from './forecast';
 import { readMeter, type MeterReading } from './meter';
@@ -241,8 +242,9 @@ export function refreshSuggestions(
   const sectionIds = new Set(settings.sections.map((s) => s.id));
   const blockIds = new Set(settings.blocks.map((b) => b.id));
   const dates = new Set(plan.days.map((d) => d.date));
+  const typed = carryOverCombined(plan.cellOverrides, plan.extras, settings);
   const cellOverrides: Record<string, number> = {};
-  for (const [key, v] of Object.entries(plan.cellOverrides)) {
+  for (const [key, v] of Object.entries(typed.cellOverrides)) {
     const [s, d, b] = key.split('|');
     if (sectionIds.has(s!) && dates.has(d!) && blockIds.has(b!)) cellOverrides[key] = v;
   }
@@ -255,6 +257,7 @@ export function refreshSuggestions(
       return next;
     }),
     cellOverrides,
+    extras: typed.extras,
   };
 }
 

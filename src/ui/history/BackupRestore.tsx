@@ -8,12 +8,14 @@ import { BackupError, backupFileName, backupToJson, createBackup, parseBackup, r
 /** Download all data as one JSON file, or load such a file back. Nothing is uploaded anywhere. */
 export function BackupRestore() {
   const { t, fmt } = useI18n();
-  const { storage, reloadAll } = useAppData();
+  const { storage, reloadAll, practice } = useAppData();
   const confirm = useConfirm();
   const toast = useToast();
   const fileInput = useRef<HTMLInputElement>(null);
 
   async function download() {
+    // A backup of the tutorial's made-up data could later be restored over real data.
+    if (practice) return;
     const now = new Date();
     const json = backupToJson(await createBackup(storage, now.toISOString()));
     const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
@@ -49,11 +51,11 @@ export function BackupRestore() {
     <section className="card" aria-labelledby="backup-title">
       <h2 id="backup-title">{t('backup.title')}</h2>
       <p className="muted">{t('backup.help')}</p>
-      <button type="button" className="btn btn-primary" onClick={() => void download()}>
+      <button type="button" className="btn btn-primary" data-tour="backup" onClick={() => void download()}>
         {t('backup.button')}
       </button>
       <p className="muted spaced">{t('restore.help')}</p>
-      <label className="btn file-btn">
+      <label className="btn file-btn" data-tour="restore">
         {t('restore.button')}
         <input
           ref={fileInput}
@@ -63,7 +65,7 @@ export function BackupRestore() {
           onChange={(e) => {
             const f = e.target.files?.[0];
             e.target.value = '';
-            if (f) void restore(f);
+            if (f && !practice) void restore(f);
           }}
         />
       </label>

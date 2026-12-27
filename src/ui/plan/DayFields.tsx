@@ -19,7 +19,10 @@ export function SalesField({ day, view, compact }: { day: DayPlan; view: DayView
       ? t('forecast.basis.dates', { dates: day.forecast.basis.dates.map(fmt.dateShort).join(', ') })
       : undefined;
   return (
-    <div className={`field sales-field${missing ? ' is-missing' : ''}${view.salesEdited ? ' is-edited' : ''}`}>
+    <div
+      data-tour={compact ? undefined : 'sales'}
+      className={`field sales-field${missing ? ' is-missing' : ''}${view.salesEdited ? ' is-edited' : ''}`}
+    >
       {!compact && <span className="field-label">{t('day.sales')}</span>}
       <div className="money-input">
         <span aria-hidden="true">$</span>
@@ -91,7 +94,10 @@ export function SplitField({
   };
 
   return (
-    <div className={`field split-field${view.splitEdited ? ' is-edited' : ''}`}>
+    <div
+      data-tour={compact ? undefined : 'split'}
+      className={`field split-field${view.splitEdited ? ' is-edited' : ''}`}
+    >
       {!compact && <span className="field-label">{t('split.title')}</span>}
       <div className="split-inputs">
         {editable.map((b) => (

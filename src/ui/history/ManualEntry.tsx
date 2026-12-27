@@ -17,7 +17,7 @@ export function ManualEntry() {
   const [error, setError] = useState(false);
 
   return (
-    <section className="card" aria-labelledby="manual-title">
+    <section className="card" data-tour="manual" aria-labelledby="manual-title">
       <h2 id="manual-title">{t('history.manual.title')}</h2>
       <p className="muted">{t('history.manual.help')}</p>
       <form

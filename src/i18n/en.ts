@@ -275,6 +275,153 @@ export const en = {
   'validation.percent': 'Must be between 0 and 100.',
   'validation.weeks': 'A whole number from 1 to 52.',
   'validation.required': 'Required.',
+
+  // Tutorial. [[some.key]] shows another label from this file in bold, so the
+  // tutorial always names buttons exactly as they appear on screen.
+  'tour.button': 'Tutorial',
+  'tour.practiceBanner': 'Practice mode: your real data is safe',
+  'tour.invite.text': 'New here? The tutorial teaches the whole app, step by step, with made-up numbers.',
+  'tour.invite.start': 'Start the tutorial',
+  'tour.invite.dismiss': 'Not now',
+  'tour.menu.title': 'Learn the Kitchen Labor Planner',
+  'tour.menu.language': 'Choose your language · Elige tu idioma',
+  'tour.menu.intro':
+    'You will practice on the real screens with made-up sales. Nothing you do here changes your real plans, sales or settings.',
+  'tour.menu.start': 'Start from the beginning',
+  'tour.menu.continue': 'Continue where I stopped (step {step})',
+  'tour.menu.chapters': 'Or choose a chapter',
+  'tour.menu.steps': '{count} steps',
+  'tour.menu.done': 'done',
+  'tour.chapters': 'Chapters',
+  'tour.exit': 'Close the tutorial',
+  'tour.exitToast': 'Tutorial closed. Your real data was not changed.',
+  'tour.stepOf': 'Step {step} of {total}',
+  'tour.back': 'Back',
+  'tour.next': 'Next',
+  'tour.skip': 'Skip this',
+  'tour.finish': 'Finish',
+  'tour.try': 'Try it',
+  'tour.taskDone': 'Done, well done!',
+  'tour.hideText': 'Hide the explanation',
+  'tour.showText': 'Show the explanation',
+  'tour.lost': 'You left this screen.',
+  'tour.return': 'Go back to this step',
+  'tour.usePracticeFile': 'Use the practice file',
+  'tour.chapter.start': 'Getting around',
+  'tour.chapter.history': 'Sales history',
+  'tour.chapter.plan': 'Plan a week',
+  'tour.chapter.settings': 'Settings',
+  'tour.chapter.backup': 'Keep your data safe',
+
+  'tour.step.nav.title': 'Three screens',
+  'tour.step.nav.body':
+    '[[nav.plan]]: decide the hours for each day. This is where you will work most.\n[[nav.history]]: past sales, used to guess the coming week.\n[[nav.settings]]: pay rate, budget and kitchen sections.',
+  'tour.step.lang.title': 'English or Spanish',
+  'tour.step.lang.body': 'Change the language here at any time. Your numbers stay the same, and this device remembers your choice.',
+
+  'tour.step.device.title': 'Your data stays on this device',
+  'tour.step.device.body':
+    'Sales and plans are saved only in this browser. Another phone or computer will not see them unless you move them. The last chapter shows how.',
+  'tour.step.import.title': 'Import a sales file',
+  'tour.step.import.body':
+    'The app needs past sales to guess the coming week. The quickest way is a file with the sales for each hour.\nIf a date is already stored, the new file replaces it. It is never counted twice.',
+  'tour.step.import.task': 'Press the button below to import a practice file. Then read the green message.',
+  'tour.step.manual.title': 'No file? Type the total',
+  'tour.step.manual.body': 'You can type one day at a time. A typed total helps guess sales, but not how the day divides between AM and PM.',
+  'tour.step.manual.task': 'Type any amount, for example 6500, and press [[history.manual.save]].',
+  'tour.step.stored.title': 'Check what is stored',
+  'tour.step.stored.body':
+    'Every day with sales is listed here, newest first. [[history.stored.hourly]] means the app also knows the sales for each hour.\nIf a day is wrong, delete it, or type or import it again.',
+  'tour.step.imports.title': 'Files you imported',
+  'tour.step.imports.body': 'This list shows each file, the dates it covered and when you imported it. Look here if you are not sure a week is in.',
+
+  'tour.step.week.title': 'Choose the week',
+  'tour.step.week.body':
+    'The app opens on the coming week. Use ◀ and ▶ to change weeks, or pick a date.\nThe small tag tells you if this week is saved.',
+  'tour.step.view.title': 'One day or the whole week',
+  'tour.step.view.body':
+    '[[plan.view.day]] is easier on a phone: tap a day to see it. [[plan.view.week]] shows all seven days and is better on a computer. Both show the same plan.',
+  'tour.step.sales.title': 'Sales for each day',
+  'tour.step.sales.body':
+    'The app fills in the average of the last few same weekdays. The small text says how many days it used.\nHoliday or big party? Type your own number.',
+  'tour.step.sales.task': 'Change the sales for one day. Watch its hours change too.',
+  'tour.step.split.title': 'Divide the day: AM and PM',
+  'tour.step.split.body': 'This is how much of the day’s hours go to AM. PM gets the rest. The suggestion comes from past hourly sales.',
+  'tour.step.split.task': 'Change the AM % for one day.',
+  'tour.step.hours.title': 'Suggested hours',
+  'tour.step.hours.body':
+    'Each row is a kitchen section. The app suggests hours for AM and PM from the day’s sales, the section’s % and the hourly rate.\nThese are total hours of work, not people. For example, 12 h can be two people for 6 hours.',
+  'tour.step.edit.title': 'Change any hours',
+  'tour.step.edit.body':
+    'You know your kitchen best. Type over any number. It turns yellow, and only that box changes. The totals update right away.',
+  'tour.step.edit.task': 'Type a different number in any hours box.',
+  'tour.step.reset.title': 'Go back to the suggestion',
+  'tour.step.reset.body':
+    'Changed your mind? Press ↺ under the yellow box.\nTo undo every change in the week, use [[plan.resetWeek]] at the bottom of the screen.',
+  'tour.step.reset.task': 'Press ↺ on a yellow box.',
+  'tour.step.summary.title': 'Week summary',
+  'tour.step.summary.body': 'A table of the whole week: sales, hours for each section, and the labor %. It is only for reading.',
+  'tour.step.summary.task': 'Press [[week.summary]] to open it.',
+  'tour.step.extras.title': 'Training and extra shifts',
+  'tour.step.extras.body':
+    'Add training and extra shifts here, not in the hours boxes. They count toward the ceiling (the most you can spend), but not toward the core (the regular schedule).',
+  'tour.step.extras.task': 'Press [[extras.add]], type 6 hours and save it. Watch the meter at the bottom.',
+  'tour.step.meter.title': 'The budget meter',
+  'tour.step.meter.body':
+    'It is always at the bottom while you plan. It compares the cost of your hours with the week’s sales, and says how many hours are left.\nThe whole week counts, so one busy day can go over if other days are lower.',
+  'tour.step.meter.legend.ok': 'Within the budget.',
+  'tour.step.meter.legend.close': 'Almost at the ceiling. Be careful.',
+  'tour.step.meter.legend.over': 'Above the ceiling. Take hours away.',
+  'tour.step.details.title': 'See the numbers behind it',
+  'tour.step.details.body': 'The details show your hours next to the budget, and the % for each day.',
+  'tour.step.details.task': 'Press [[meter.details]].',
+  'tour.step.save.title': 'Save your plan',
+  'tour.step.save.body': 'Nothing is saved until you press this button. You can save again after more changes. Each week keeps one plan.',
+  'tour.step.save.task': 'Press [[plan.save]].',
+  'tour.step.saved.title': 'Open a saved plan',
+  'tour.step.saved.body': 'All your saved weeks are here. Press [[plan.openPlan]] to see or change one.',
+  'tour.step.saved.task': 'Press [[plan.savedPlans]] to see the list.',
+  'tour.step.print.title': 'Print it for the kitchen',
+  'tour.step.print.body':
+    'This prints the week on a clean page to post in the kitchen. From the print window you can also save it as a PDF to send.',
+
+  'tour.step.budget.title': 'Pay and budget',
+  'tour.step.budget.body':
+    '[[settings.hourlyRate]] turns money into hours. The core target is for the regular schedule. The ceiling is the limit for everything, with training and extras.\nThe warning margin decides when the meter says [[meter.status.close]].',
+  'tour.step.planning.title': 'How the app suggests',
+  'tour.step.planning.body':
+    'Choose how hours are rounded, how many past weeks to average, and what time PM starts.\nThe default split is used only when there are no hourly sales.',
+  'tour.step.section.title': 'Kitchen sections',
+  'tour.step.section.body':
+    'Each section has a name in both languages and its % of sales. A bigger % means more suggested hours. ▲ and ▼ change the order.\n[[settings.section.placeholder]] means the % is only an example. Put the real one.',
+  'tour.step.section.task': 'Change the % of this section.',
+  'tour.step.sum.title': 'Do the sections add up?',
+  'tour.step.sum.body':
+    'This adds all the section %s and compares them with the core target. Green means they match. Yellow means they do not, which is fine if you meant it.',
+  'tour.step.add.title': 'Add a section',
+  'tour.step.add.body':
+    'If the kitchen changes, add a section here and give it a name and a %. To remove one, press [[common.delete]] inside it.',
+  'tour.step.saveSettings.title': 'Save the settings',
+  'tour.step.saveSettings.body': 'Changes here do not count until you save them. [[settings.discard]] undoes everything since the last save.',
+  'tour.step.saveSettings.task': 'Press [[settings.save]].',
+  'tour.step.oldPlans.title': 'What happens to saved plans',
+  'tour.step.oldPlans.body':
+    'A saved plan keeps the settings it was made with. When you open it, the app offers [[plan.refresh.button]]. The numbers you typed stay.',
+
+  'tour.step.backup.title': 'Download a backup',
+  'tour.step.backup.body':
+    'If this browser’s data is cleared, your plans are gone. A backup puts everything in one file. Download one every week and keep it somewhere safe.\nThe file has the restaurant’s sales, so share it only with people who should see them.',
+  'tour.step.restore.title': 'Restore, or move to another device',
+  'tour.step.restore.body':
+    'On the other phone or computer, open this screen and choose the backup file.\nBe careful: it replaces everything on that device. It does not combine the two.',
+
+  'tour.end.title': 'You know the whole app!',
+  'tour.end.body': 'For your first real week:',
+  'tour.end.todo1': 'In [[nav.settings]], check the hourly rate and the % of each section.',
+  'tour.end.todo2': 'In [[nav.history]], import a sales file or type some daily totals.',
+  'tour.end.todo3': 'In [[nav.plan]], check the sales, adjust the hours, and save.',
+  'tour.end.todo4': 'Download a backup.',
+  'tour.end.again': 'You can repeat the tutorial at any time with the button at the top.',
 } as const;
 
 export type MessageKey = keyof typeof en;

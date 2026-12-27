@@ -43,7 +43,7 @@ export function PlanPage() {
     <div className="plan-page">
       <h1 className="sr-only">{t('plan.title')}</h1>
 
-      <section className="card week-bar" aria-label={t('plan.weekStart')}>
+      <section className="card week-bar" data-tour="week" aria-label={t('plan.weekStart')}>
         <div className="week-picker">
           <button
             type="button"
@@ -76,7 +76,7 @@ export function PlanPage() {
           {t('plan.weekRange', { from: fmt.dateMedium(plan.weekStart), to: fmt.dateMedium(lastDate) })}{' '}
           <span className={`badge badge-status-${session.status}`}>{t(`plan.status.${session.status}` as MessageKey)}</span>
         </p>
-        <details className="saved-plans">
+        <details className="saved-plans" data-tour="saved-plans">
           <summary>
             {t('plan.savedPlans')} ({plans.length})
           </summary>
@@ -123,7 +123,7 @@ export function PlanPage() {
         </div>
       )}
 
-      <div className="view-toggle segmented" role="group" aria-label={t('plan.view.label')}>
+      <div className="view-toggle segmented" data-tour="view" role="group" aria-label={t('plan.view.label')}>
         <button type="button" aria-pressed={view === 'day'} onClick={() => setView('day')}>
           {t('plan.view.day')}
         </button>
@@ -134,7 +134,7 @@ export function PlanPage() {
 
       {view === 'day' ? (
         <section className="card">
-          <div className="day-tabs" role="tablist" aria-label={t('plan.daysLabel')}>
+          <div className="day-tabs" data-tour="view" role="tablist" aria-label={t('plan.daysLabel')}>
             {week.days.map((d, i) => (
               <button
                 key={d.date}
@@ -166,10 +166,10 @@ export function PlanPage() {
       <ExtrasList plan={plan} defaultDate={day.date} />
 
       <section className="card actions">
-        <button type="button" className="btn btn-primary btn-big" onClick={() => void session.save()} disabled={!session.dirty && session.isSaved}>
+        <button type="button" className="btn btn-primary btn-big" data-tour="save" onClick={() => void session.save()} disabled={!session.dirty && session.isSaved}>
           {t('plan.save')}
         </button>
-        <button type="button" className="btn" onClick={() => window.print()}>
+        <button type="button" className="btn" data-tour="print" onClick={() => window.print()}>
           {t('plan.print')}
         </button>
         <button

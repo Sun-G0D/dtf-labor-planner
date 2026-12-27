@@ -22,7 +22,7 @@ export function Meter({ week }: { week: WeekView }) {
       : t('meter.hoursOver', { hours: fmt.hours(round2(-meter.hoursLeft)) });
 
   return (
-    <section className={`meter meter-${status}`} aria-label={t('meter.title')}>
+    <section className={`meter meter-${status}`} data-tour="meter" aria-label={t('meter.title')}>
       {open && (
         <div className="meter-details" id="meter-details">
           <dl className="meter-dl">

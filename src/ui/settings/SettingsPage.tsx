@@ -51,9 +51,11 @@ export function SettingsPage() {
   return (
     <div className="settings-page">
       <h1>{t('settings.title')}</h1>
-      <p className="muted">{t('settings.plansNote')}</p>
+      <p className="muted" data-tour="old-plans">
+        {t('settings.plansNote')}
+      </p>
 
-      <section className="card" aria-labelledby="set-budget">
+      <section className="card" data-tour="budget" aria-labelledby="set-budget">
         <h2 id="set-budget">{t('settings.group.budget')}</h2>
         <Field label={t('settings.hourlyRate')} error={err('hourlyRate')}>
           <NumberField value={draft.hourlyRate} label={t('settings.hourlyRate')} onValue={(n) => set({ hourlyRate: n ?? 0 })} max={1000} />
@@ -79,7 +81,7 @@ export function SettingsPage() {
         </Field>
       </section>
 
-      <section className="card" aria-labelledby="set-planning">
+      <section className="card" data-tour="planning" aria-labelledby="set-planning">
         <h2 id="set-planning">{t('settings.group.planning')}</h2>
         <Field label={t('settings.rounding')}>
           <select
@@ -146,7 +148,7 @@ export function SettingsPage() {
       <section className="card" aria-labelledby="set-sections">
         <h2 id="set-sections">{t('settings.group.sections')}</h2>
         <p className="muted">{t('settings.sections.help')}</p>
-        <p className={`notice ${diff === 0 ? 'notice-ok' : 'notice-warn'}`} role="status">
+        <p className={`notice ${diff === 0 ? 'notice-ok' : 'notice-warn'}`} role="status" data-tour="sum">
           {t('settings.sum', { sum: fmt.pct(sum), target: fmt.pct(draft.coreTargetPct) })}{' '}
           {diff === 0
             ? t('settings.sum.match')
@@ -156,7 +158,7 @@ export function SettingsPage() {
           {draft.sections.map((s, i) => {
             const label = name(s.name) || t('settings.section.newName');
             return (
-              <li key={s.id} className="section-item">
+              <li key={s.id} className="section-item" data-tour={i === 0 ? 'section' : undefined}>
                 <div className="section-head">
                   <strong>{label}</strong>
                   {s.placeholder && (
@@ -237,6 +239,7 @@ export function SettingsPage() {
         <button
           type="button"
           className="btn btn-primary-outline"
+          data-tour="add-section"
           onClick={() =>
             set({
               sections: [
@@ -275,7 +278,7 @@ export function SettingsPage() {
         </button>
       </section>
 
-      <section className="card actions sticky-actions">
+      <section className="card actions sticky-actions" data-tour="save-settings">
         {dirty && <span className="badge badge-status-changed">{t('settings.unsaved')}</span>}
         <button
           type="button"

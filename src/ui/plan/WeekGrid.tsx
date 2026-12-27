@@ -18,7 +18,7 @@ export function WeekGrid({ plan, week }: { plan: WeekPlan; week: WeekView }) {
     <div className="table-scroll">
       <table className="grid week-grid">
         <caption className="sr-only">{t('grid.hoursTitle')}</caption>
-        <thead>
+        <thead data-tour="sales split hours">
           <tr>
             <th scope="col" rowSpan={2}>
               {t('grid.section')}
@@ -43,7 +43,7 @@ export function WeekGrid({ plan, week }: { plan: WeekPlan; week: WeekView }) {
           </tr>
         </thead>
         <tbody>
-          <tr className="row-sales">
+          <tr className="row-sales" data-tour="sales">
             <th scope="row">{t('day.sales')}</th>
             {plan.days.map((day, di) => (
               <td colSpan={n} key={day.date}>
@@ -52,7 +52,7 @@ export function WeekGrid({ plan, week }: { plan: WeekPlan; week: WeekView }) {
             ))}
             <td className="total">{fmt.money(week.sales)}</td>
           </tr>
-          <tr className="row-split">
+          <tr className="row-split" data-tour="split">
             <th scope="row">{t('split.title')}</th>
             {plan.days.map((day, di) => (
               <td colSpan={n} key={day.date}>
@@ -62,7 +62,7 @@ export function WeekGrid({ plan, week }: { plan: WeekPlan; week: WeekView }) {
             <td />
           </tr>
           {sections.map((s, si) => (
-            <tr key={s.id}>
+            <tr key={s.id} data-tour="hours">
               <th scope="row" className="section-name">
                 {name(s.name)}
               </th>

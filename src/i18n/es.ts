@@ -286,4 +286,153 @@ export const es: Messages = {
   'validation.percent': 'Debe estar entre 0 y 100.',
   'validation.weeks': 'Un número entero del 1 al 52.',
   'validation.required': 'Obligatorio.',
+
+  // Tutorial
+  'tour.button': 'Tutorial',
+  'tour.practiceBanner': 'Modo de práctica: tus datos reales no cambian',
+  'tour.invite.text': '¿Primera vez aquí? El tutorial enseña toda la aplicación, paso a paso, con números inventados.',
+  'tour.invite.start': 'Empezar el tutorial',
+  'tour.invite.dismiss': 'Ahora no',
+  'tour.menu.title': 'Aprende a usar el planificador',
+  'tour.menu.language': 'Choose your language · Elige tu idioma',
+  'tour.menu.intro':
+    'Vas a practicar en las pantallas reales con ventas inventadas. Nada de lo que hagas aquí cambia tus planes, ventas ni ajustes reales.',
+  'tour.menu.start': 'Empezar desde el principio',
+  'tour.menu.continue': 'Seguir donde me quedé (paso {step})',
+  'tour.menu.chapters': 'O elige un capítulo',
+  'tour.menu.steps': '{count} pasos',
+  'tour.menu.done': 'terminado',
+  'tour.chapters': 'Capítulos',
+  'tour.exit': 'Cerrar el tutorial',
+  'tour.exitToast': 'Tutorial cerrado. Tus datos reales no cambiaron.',
+  'tour.stepOf': 'Paso {step} de {total}',
+  'tour.back': 'Atrás',
+  'tour.next': 'Siguiente',
+  'tour.skip': 'Saltar',
+  'tour.finish': 'Terminar',
+  'tour.try': 'Inténtalo',
+  'tour.taskDone': '¡Listo, muy bien!',
+  'tour.hideText': 'Esconder la explicación',
+  'tour.showText': 'Mostrar la explicación',
+  'tour.lost': 'Saliste de esta pantalla.',
+  'tour.return': 'Volver a este paso',
+  'tour.usePracticeFile': 'Usar el archivo de práctica',
+  'tour.chapter.start': 'Conoce la aplicación',
+  'tour.chapter.history': 'Historial de ventas',
+  'tour.chapter.plan': 'Planear la semana',
+  'tour.chapter.settings': 'Ajustes',
+  'tour.chapter.backup': 'Cuida tus datos',
+
+  'tour.step.nav.title': 'Tres pantallas',
+  'tour.step.nav.body':
+    '[[nav.plan]]: decides las horas de cada día. Aquí vas a trabajar más.\n[[nav.history]]: las ventas pasadas, para calcular la semana que viene.\n[[nav.settings]]: el pago por hora, el presupuesto y las áreas de la cocina.',
+  'tour.step.lang.title': 'Inglés o español',
+  'tour.step.lang.body': 'Cambia el idioma aquí cuando quieras. Tus números quedan igual, y este aparato recuerda lo que elegiste.',
+
+  'tour.step.device.title': 'Tus datos se quedan en este aparato',
+  'tour.step.device.body':
+    'Las ventas y los planes se guardan solo en este navegador. Otro teléfono o computadora no los ve si tú no los pasas. El último capítulo te enseña cómo.',
+  'tour.step.import.title': 'Importar un archivo de ventas',
+  'tour.step.import.body':
+    'La aplicación necesita ventas pasadas para calcular la semana que viene. Lo más rápido es un archivo con las ventas de cada hora.\nSi una fecha ya está guardada, el archivo nuevo la reemplaza. Nunca se cuenta dos veces.',
+  'tour.step.import.task': 'Toca el botón de abajo para importar un archivo de práctica. Luego lee el mensaje verde.',
+  'tour.step.manual.title': '¿No hay archivo? Escribe el total',
+  'tour.step.manual.body':
+    'Puedes escribir un día a la vez. Un total escrito a mano ayuda a calcular las ventas, pero no cómo se reparte el día entre AM y PM.',
+  'tour.step.manual.task': 'Escribe cualquier cantidad, por ejemplo 6500, y toca [[history.manual.save]].',
+  'tour.step.stored.title': 'Revisa lo que está guardado',
+  'tour.step.stored.body':
+    'Aquí están todos los días con ventas, primero los más nuevos. [[history.stored.hourly]] quiere decir que también se saben las ventas de cada hora.\nSi un día está mal, bórralo, o vuelve a escribirlo o importarlo.',
+  'tour.step.imports.title': 'Archivos que importaste',
+  'tour.step.imports.body':
+    'Esta lista muestra cada archivo, las fechas que tenía y cuándo lo importaste. Mira aquí si no sabes si una semana ya está.',
+
+  'tour.step.week.title': 'Elige la semana',
+  'tour.step.week.body':
+    'La aplicación abre en la semana que viene. Usa ◀ y ▶ para cambiar de semana, o elige una fecha.\nLa etiqueta pequeña te dice si esta semana está guardada.',
+  'tour.step.view.title': 'Un día o toda la semana',
+  'tour.step.view.body':
+    '[[plan.view.day]] es más fácil en el teléfono: toca un día para verlo. [[plan.view.week]] muestra los siete días y es mejor en la computadora. Las dos muestran el mismo plan.',
+  'tour.step.sales.title': 'Las ventas de cada día',
+  'tour.step.sales.body':
+    'La aplicación pone el promedio de los últimos días iguales de la semana. El texto pequeño dice cuántos días usó.\n¿Día festivo o un grupo grande? Escribe tu propio número.',
+  'tour.step.sales.task': 'Cambia las ventas de un día. Mira cómo cambian también sus horas.',
+  'tour.step.split.title': 'Repartir el día: AM y PM',
+  'tour.step.split.body':
+    'Esta es la parte de las horas del día que va a AM. PM recibe lo que queda. La sugerencia viene de las ventas por hora pasadas.',
+  'tour.step.split.task': 'Cambia el % de AM de un día.',
+  'tour.step.hours.title': 'Horas sugeridas',
+  'tour.step.hours.body':
+    'Cada fila es un área de la cocina. La aplicación sugiere horas para AM y PM según las ventas del día, el % del área y el pago por hora.\nSon horas de trabajo en total, no personas. Por ejemplo, 12 h pueden ser dos personas por 6 horas.',
+  'tour.step.edit.title': 'Cambia las horas que quieras',
+  'tour.step.edit.body':
+    'Tú conoces mejor tu cocina. Escribe encima de cualquier número. Se pone amarillo, y solo cambia esa casilla. Los totales cambian al momento.',
+  'tour.step.edit.task': 'Escribe otro número en cualquier casilla de horas.',
+  'tour.step.reset.title': 'Volver a lo sugerido',
+  'tour.step.reset.body':
+    '¿Cambiaste de idea? Toca ↺ debajo de la casilla amarilla.\nPara deshacer todos los cambios de la semana, usa [[plan.resetWeek]] al final de la pantalla.',
+  'tour.step.reset.task': 'Toca ↺ en una casilla amarilla.',
+  'tour.step.summary.title': 'Resumen de la semana',
+  'tour.step.summary.body': 'Una tabla de toda la semana: ventas, horas de cada área y el % de las ventas que se va en horas. Es solo para leer.',
+  'tour.step.summary.task': 'Toca [[week.summary]] para abrirlo.',
+  'tour.step.extras.title': 'Entrenamiento y turnos extra',
+  'tour.step.extras.body':
+    'Agrega aquí el entrenamiento y los turnos extra, no en las casillas de horas. Cuentan para el límite (lo máximo que puedes gastar), pero no para la base (el horario de siempre).',
+  'tour.step.extras.task': 'Toca [[extras.add]], escribe 6 horas y guárdalo. Mira el medidor de abajo.',
+  'tour.step.meter.title': 'El medidor del presupuesto',
+  'tour.step.meter.body':
+    'Siempre está abajo mientras planeas. Compara el costo de tus horas con las ventas de la semana, y dice cuántas horas te quedan.\nCuenta toda la semana: un día ocupado puede pasarse si otros días usan menos.',
+  'tour.step.meter.legend.ok': 'Dentro del presupuesto.',
+  'tour.step.meter.legend.close': 'Casi en el límite. Ten cuidado.',
+  'tour.step.meter.legend.over': 'Arriba del límite. Quita horas.',
+  'tour.step.details.title': 'Mira los números',
+  'tour.step.details.body': 'Los detalles muestran tus horas junto al presupuesto, y el % de cada día.',
+  'tour.step.details.task': 'Toca [[meter.details]].',
+  'tour.step.save.title': 'Guarda tu plan',
+  'tour.step.save.body': 'Nada se guarda hasta que tocas este botón. Puedes volver a guardar después de más cambios. Cada semana tiene un solo plan.',
+  'tour.step.save.task': 'Toca [[plan.save]].',
+  'tour.step.saved.title': 'Abrir un plan guardado',
+  'tour.step.saved.body': 'Aquí están todas tus semanas guardadas. Toca [[plan.openPlan]] para ver o cambiar una.',
+  'tour.step.saved.task': 'Toca [[plan.savedPlans]] para ver la lista.',
+  'tour.step.print.title': 'Imprímelo para la cocina',
+  'tour.step.print.body':
+    'Imprime la semana en una hoja limpia para ponerla en la cocina. En la ventana de imprimir también puedes guardarla como PDF para mandarla.',
+
+  'tour.step.budget.title': 'Pago y presupuesto',
+  'tour.step.budget.body':
+    '[[settings.hourlyRate]] convierte el dinero en horas. La meta base es para el horario de siempre. El límite es el tope para todo, con entrenamiento y extras.\nEl margen de aviso decide cuándo el medidor dice [[meter.status.close]].',
+  'tour.step.planning.title': 'Cómo se calculan las sugerencias',
+  'tour.step.planning.body':
+    'Elige cómo se redondean las horas, cuántas semanas pasadas se promedian y a qué hora empieza PM.\nEl reparto predeterminado se usa solo cuando no hay ventas por hora.',
+  'tour.step.section.title': 'Áreas de la cocina',
+  'tour.step.section.body':
+    'Cada área tiene su nombre en los dos idiomas y su % de las ventas. Un % más grande sugiere más horas. ▲ y ▼ cambian el orden.\n[[settings.section.placeholder]] quiere decir que el % es solo un ejemplo. Pon el real.',
+  'tour.step.section.task': 'Cambia el % de esta área.',
+  'tour.step.sum.title': '¿Las áreas suman bien?',
+  'tour.step.sum.body':
+    'Aquí se suman los % de todas las áreas y se comparan con la meta base. Verde: coinciden. Amarillo: no coinciden, y está bien si así lo quieres.',
+  'tour.step.add.title': 'Agregar un área',
+  'tour.step.add.body':
+    'Si la cocina cambia, agrega un área aquí y ponle nombre y %. Para quitar una, toca [[common.delete]] dentro de ella.',
+  'tour.step.saveSettings.title': 'Guarda los ajustes',
+  'tour.step.saveSettings.body': 'Los cambios no cuentan hasta que los guardas. [[settings.discard]] deshace todo desde la última vez que guardaste.',
+  'tour.step.saveSettings.task': 'Toca [[settings.save]].',
+  'tour.step.oldPlans.title': 'Qué pasa con los planes guardados',
+  'tour.step.oldPlans.body':
+    'Un plan guardado mantiene los ajustes con los que se hizo. Al abrirlo, la aplicación te ofrece [[plan.refresh.button]]. Los números que escribiste se quedan.',
+
+  'tour.step.backup.title': 'Descarga una copia de seguridad',
+  'tour.step.backup.body':
+    'Si se borran los datos de este navegador, pierdes tus planes. La copia pone todo en un solo archivo. Descarga una cada semana y guárdala en un lugar seguro.\nEl archivo tiene las ventas del restaurante: compártelo solo con quien deba verlas.',
+  'tour.step.restore.title': 'Restaurar o pasar a otro aparato',
+  'tour.step.restore.body':
+    'En el otro teléfono o computadora, abre esta pantalla y elige el archivo de copia.\nCuidado: reemplaza todo lo que hay en ese aparato. No junta los dos.',
+
+  'tour.end.title': '¡Ya conoces toda la aplicación!',
+  'tour.end.body': 'Para tu primera semana real:',
+  'tour.end.todo1': 'En [[nav.settings]], revisa el pago por hora y el % de cada área.',
+  'tour.end.todo2': 'En [[nav.history]], importa un archivo de ventas o escribe algunos totales por día.',
+  'tour.end.todo3': 'En [[nav.plan]], revisa las ventas, ajusta las horas y guarda.',
+  'tour.end.todo4': 'Descarga una copia de seguridad.',
+  'tour.end.again': 'Puedes repetir el tutorial cuando quieras con el botón de arriba.',
 };

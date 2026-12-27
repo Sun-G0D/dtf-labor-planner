@@ -21,6 +21,10 @@ All three of test / typecheck / build must pass before committing.
 - `src/i18n/` — `en.ts` defines keys; `es.ts` is typed `Messages`, so a missing Spanish key fails the build.
   No UI text in components: always `t('key')`. Format numbers/money/dates via `fmt` (Intl, `en-US`/`es-US`).
 - `src/ui/` — screens. Plan session state (`ui/plan/session.tsx`) sits above routes so tab switches keep edits.
+- `src/ui/tutorial/` — guided tutorial. Runs a second copy of the real app on a separate practice database
+  (`dtf-labor-planner-practice`) with made-up sales. Steps in `steps.ts` point at `data-tour="…"` markers on the screens;
+  text is `tour.step.<id>.*` in the language files (`[[some.key]]` = that label in bold). **When a screen changes, update its step.**
+- `src/calc/departments.ts` — upgrades settings/plans saved before the 2026-12-27 department split.
 - `src/defaults.ts` — default settings; section %s are PLACEHOLDERS.
 
 ## Conventions

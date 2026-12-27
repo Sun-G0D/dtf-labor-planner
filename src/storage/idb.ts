@@ -2,6 +2,7 @@ import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type { DailySales, HourlyDay, ImportRecord, ISODate, SalesRecord, Settings, WeekPlan } from '../model';
 import { defaultSettings } from '../defaults';
 import { groupRecordsByDate } from '../calc/history';
+import { upgradeSections } from '../calc/departments';
 import type { AppData, AppStorage, ImportResult } from './types';
 
 // IndexedDB implementation of AppStorage. Data stays in this browser on this device.
@@ -28,12 +29,12 @@ function newId(): string {
 
 /**
  * Settings saved by an older version may be missing newer fields: fill those from
- * the defaults so the app never reads `undefined`.
+ * the defaults so the app never reads `undefined`, and update the old section list.
  */
 function withDefaults(saved: Settings | undefined): Settings {
   const d = defaultSettings();
   if (!saved) return d;
-  return { ...d, ...saved };
+  return upgradeSections({ ...d, ...saved });
 }
 
 export async function openIdbStorage(dbName: string = DEFAULT_DB_NAME): Promise<AppStorage> {

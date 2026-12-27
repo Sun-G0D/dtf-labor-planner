@@ -8,6 +8,8 @@ import type { HourlyHistory } from '../calc/split';
 /** Everything loaded from storage that the screens need, plus ways to reload it. */
 interface AppDataValue {
   storage: AppStorage;
+  /** True inside the tutorial, where all data is made up. */
+  practice: boolean;
   settings: Settings;
   saveSettings(s: Settings): Promise<void>;
   daily: DailySales[];
@@ -44,10 +46,12 @@ async function loadAll(storage: AppStorage): Promise<Loaded> {
 
 export function AppDataProvider({
   storage,
+  practice = false,
   fallback,
   children,
 }: {
   storage: AppStorage;
+  practice?: boolean;
   fallback: ReactNode;
   children: ReactNode;
 }) {
@@ -86,6 +90,7 @@ export function AppDataProvider({
     <Ctx.Provider
       value={{
         storage,
+        practice,
         ...data,
         saveSettings,
         dailyHistory,

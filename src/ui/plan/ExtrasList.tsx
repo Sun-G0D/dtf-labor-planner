@@ -28,7 +28,7 @@ export function ExtrasList({ plan, defaultDate }: { plan: WeekPlan; defaultDate:
   const total = sorted.reduce((a, e) => a + Math.round(e.hours * 100), 0) / 100;
 
   return (
-    <section className="card extras" aria-labelledby="extras-title">
+    <section className="card extras" data-tour="extras" aria-labelledby="extras-title">
       <h2 id="extras-title">{t('extras.title')}</h2>
       <p className="muted">{t('extras.help')}</p>
       {sorted.length === 0 ? (

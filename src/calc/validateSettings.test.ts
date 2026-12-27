@@ -13,7 +13,7 @@ describe('settings validation', () => {
   });
   it('sections not matching the core target is allowed', () => {
     const s = defaultSettings();
-    s.sections[0]!.pctOfSales = 3;
+    s.sections[0]!.pctOfSales += 1;
     expect(sectionsTotalPct(s)).toBe(10.5);
     expect(validateSettings(s)).toEqual({});
   });
@@ -28,7 +28,7 @@ describe('settings validation', () => {
   });
   it('flags a section with no name or a bad %', () => {
     const s = defaultSettings();
-    s.sections[1] = { ...s.sections[1]!, name: { en: ' ', es: '' }, pctOfSales: -2 };
+    s.sections[2] = { ...s.sections[2]!, name: { en: ' ', es: '' }, pctOfSales: -2 };
     expect(validateSettings(s)).toEqual({ 'section.dumplings.pct': 'percent', 'section.dumplings.name': 'required' });
   });
 });

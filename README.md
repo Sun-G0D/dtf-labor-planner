@@ -28,6 +28,7 @@ npm run samples    # regenerate the fake stand-in files in samples/stand-in/
 | `src/import/` | **Draft** file import. The only code that knows file layouts. |
 | `src/i18n/` | `en.ts` and `es.ts`. All UI text. |
 | `src/ui/` | React screens. |
+| `src/ui/tutorial/` | The step-by-step tutorial ("Tutorial" button). Steps in `steps.ts`, text in the language files. |
 | `src/defaults.ts` | Default settings, including the **placeholder** section percentages. |
 
 ## ⚠ The import is a DRAFT
@@ -55,7 +56,7 @@ as CSV or .xlsx (first sheet that has those headers). The fake files in
 
 ## Placeholders to replace
 
-- Section percentages (Wok 2.0, Dumplings 4.5, Prep 1.2, Boba 0.5, Restrooms & dishwashing 1.3).
+- Section percentages (Wok 1.2, Noodles 0.8, Dumplings 4.5, Prep 1.2, Boba 0.5, Dishwashing 1.0, Bathrooms 0.3).
   The manager can change them on the Settings page; each shows a "PLACEHOLDER" tag until changed.
 - Spanish text (`src/i18n/es.ts`) needs review by a native speaker on the team.
 - The import format (above).

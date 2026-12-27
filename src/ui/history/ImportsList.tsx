@@ -5,7 +5,7 @@ export function ImportsList() {
   const { t, fmt } = useI18n();
   const { imports } = useAppData();
   return (
-    <section className="card" aria-labelledby="imports-title">
+    <section className="card" data-tour="imports" aria-labelledby="imports-title">
       <h2 id="imports-title">{t('history.imports.title')}</h2>
       {imports.length === 0 ? (
         <p className="muted">{t('history.imports.empty')}</p>

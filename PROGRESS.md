@@ -17,11 +17,23 @@ Picks up from `PLAN.md` (approved by Evan 2026-12-20). Update this file at every
 - [x] 5. i18n polish (translation tests, Spanish checked at 375px, nav fits in Spanish)
 - [x] 6. Done check + browser walkthrough + `CLAUDE.md` (2026-12-20)
 
+## Changes after version 1 (2026-12-27)
+From Evan's session with a Spanish-speaking manager:
+- **Departments:** "Restrooms & dishwashing" is now Dishwashing and Bathrooms, and Noodles is new. All %s are still placeholders:
+  Dishwashing 1.0 + Bathrooms 0.3 (was 1.3), Wok 1.2 + Noodles 0.8 (was Wok 2.0), so the total stays 9.5 %.
+- Devices with saved settings upgrade on load (`src/calc/departments.ts`); the total % never changes. If wok already had a
+  real %, Noodles starts at 0 %. Saved plans change only on "Update suggestions": hours typed for the combined section are
+  divided between the two, and its training/extra entries go to Dishwashing.
+- **Tutorial:** 30 steps in 5 chapters, EN/ES, with "try it" tasks on the real screens and made-up data. Remembers where the
+  person stopped. Offered once on an empty app; always available from the header. Real data and unsaved work are untouched.
+- Checked in Chrome: all 30 steps at desktop width (EN, then ES) and in a 375px frame (ES). Not checked on a real phone.
+
 ## Status: version 1 complete — waiting on
 1. A real Toast export (put it in `samples/real/`, never commit it) → rewrite `src/import/` only.
 2. Net vs. gross sales confirmation from the kitchen manager.
 3. The kitchen manager's real section percentages (Settings page; placeholders are tagged).
-4. Native-speaker review of `src/i18n/es.ts` (word choices listed at the top of the file).
+4. Native-speaker review of `src/i18n/es.ts` (word choices listed at the top of the file). A manager has gone through the app
+   with Evan (2026-12-27), but the tutorial text (`tour.*`) and the names Fideos / Lavaplatos / Baños are newer than that.
 5. (Done 2026-12-20) Hosted on GitHub Pages: https://sun-g0d.github.io/dtf-labor-planner/
    Public repo https://github.com/Sun-G0D/dtf-labor-planner (Evan chose public, as-is, incl. BUILD_BRIEF.md).
    Every push to main runs tests + build and redeploys. Still ask Evan before pushing.

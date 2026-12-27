@@ -75,7 +75,7 @@ describe('editing is predictable', () => {
       ),
     );
     expect(changed).toEqual([key]);
-    const cell = after.days[0]!.cells[1]![1]!;
+    const cell = after.days[0]!.cells[2]![1]!; // dumplings is the third section
     expect(cell).toMatchObject({ value: 12, edited: true });
     expect(after.editedCount).toBe(1);
   });
@@ -110,7 +110,7 @@ describe('editing is predictable', () => {
     const plan = setCell(base, key, 12);
     const week = computeWeek(setDaySales(plan, MON, 20000));
     const mon = week.days[0]!;
-    expect(mon.cells[1]![1]!.value).toBe(12); // edited cell kept
+    expect(mon.cells[2]![1]!.value).toBe(12); // edited cell kept
     expect(mon.cells[0]![0]!.value).toBeGreaterThan(computeWeek(plan).days[0]!.cells[0]![0]!.value);
     expect(week.days[1]).toEqual(computeWeek(plan).days[1]); // Tuesday untouched
   });

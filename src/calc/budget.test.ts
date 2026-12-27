@@ -27,8 +27,8 @@ describe('worked example from the brief: $50,000 week', () => {
     const week = computeWeek(planWithSales(daily));
     expect(week.sales).toBe(50_000);
     expect(week.budget.coreHours.toFixed(2)).toBe('182.69');
-    // 35 section-days, each rounded to the nearest 0.25 h, so at most 35 × 0.125 h away.
-    expect(Math.abs(week.coreHours - 182.69)).toBeLessThanOrEqual(35 * 0.125);
+    // 49 section-days (7 sections × 7 days), each rounded to the nearest 0.25 h, so at most 49 × 0.125 h away.
+    expect(Math.abs(week.coreHours - 182.69)).toBeLessThanOrEqual(49 * 0.125);
     // Every total is the sum of what's shown.
     const allCells = week.days.flatMap((d) => d.cells.flat().map((c) => c.value));
     expect(week.coreHours).toBe(sumHours(allCells));

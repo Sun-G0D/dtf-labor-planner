@@ -38,7 +38,7 @@ interface PlanSessionValue {
 const Ctx = createContext<PlanSessionValue | null>(null);
 
 export function PlanSessionProvider({ children }: { children: ReactNode }) {
-  const { storage, settings, dailyHistory, hourlyHistory, reloadPlans } = useAppData();
+  const { storage, practice, settings, dailyHistory, hourlyHistory, reloadPlans } = useAppData();
   const confirm = useConfirm();
   const toast = useToast();
   const { t, fmt } = useI18n();
@@ -75,15 +75,15 @@ export function PlanSessionProvider({ children }: { children: ReactNode }) {
     setSession((s) => (s && !s.isSaved && JSON.stringify(s.plan) === s.baseline ? fresh(s.plan.weekStart) : s));
   }, [fresh]);
 
-  // Warn before closing the tab with unsaved changes.
+  // Warn before closing the tab with unsaved changes (not for the tutorial's made-up plan).
   useEffect(() => {
-    if (!dirty) return;
+    if (!dirty || practice) return;
     const handler = (e: BeforeUnloadEvent) => {
       e.preventDefault();
     };
     window.addEventListener('beforeunload', handler);
     return () => window.removeEventListener('beforeunload', handler);
-  }, [dirty]);
+  }, [dirty, practice]);
 
   const refreshed = useMemo(
     () => (session ? refreshSuggestions(session.plan, settings, dailyHistory, hourlyHistory) : null),

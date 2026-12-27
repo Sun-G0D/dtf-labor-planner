@@ -65,20 +65,22 @@ describe('suggestSplit', () => {
 
 describe('per-day block splits', () => {
   it('splits each section-day across blocks and adds up to the day', () => {
-    // $8,000 day. Wok 2 %: 160 / 26 = 6.15 h → 6.25 h → 40/60 → 2.50 + 3.75
+    // $8,000 day. Wok 1.2 %: 96 / 26 = 3.69 h → 3.75 h → 40/60 → 1.50 + 2.25
     const week = computeWeek(planWithSales([8000, 8000, 8000, 8000, 8000, 8000, 8000]));
     const mon = week.days[0]!;
     const byId = Object.fromEntries(
       settings.sections.map((s, i) => [s.id, mon.cells[i]!.map((c) => c.value)]),
     );
-    expect(byId.wok).toEqual([2.5, 3.75]);
+    expect(byId.wok).toEqual([1.5, 2.25]);
+    expect(byId.noodles).toEqual([1.0, 1.5]); // 2.5 h
     expect(byId.dumplings).toEqual([5.5, 8.25]); // 13.75 h
     expect(byId.prep).toEqual([1.5, 2.25]); // 3.75 h
     expect(byId.boba).toEqual([0.5, 1.0]); // 1.5 h
-    expect(byId['restrooms-dish']).toEqual([1.5, 2.5]); // 4.0 h
-    expect(mon.sectionTotals).toEqual([6.25, 13.75, 3.75, 1.5, 4.0]);
+    expect(byId.dishwashing).toEqual([1.25, 1.75]); // 3.0 h
+    expect(byId.bathrooms).toEqual([0.5, 0.5]); // 1.0 h
+    expect(mon.sectionTotals).toEqual([3.75, 2.5, 13.75, 3.75, 1.5, 3.0, 1.0]);
     expect(mon.coreHours).toBe(29.25);
-    expect(mon.blockTotals).toEqual([11.5, 17.75]);
+    expect(mon.blockTotals).toEqual([11.75, 17.5]);
     expect(sumHours(mon.blockTotals)).toBe(mon.coreHours);
   });
 
@@ -88,7 +90,7 @@ describe('per-day block splits', () => {
     const after = computeWeek(setDaySplit(plan, '2026-12-22', { am: 70, pm: 30 }));
     const tue = after.days[1]!;
     expect(tue.splitEdited).toBe(true);
-    expect(tue.cells[0]!.map((c) => c.value)).toEqual([4.5, 1.75]); // wok 6.25 h = 25 units at 70/30 → 17.5 + 7.5 → tie goes to AM → 18 + 7
+    expect(tue.cells[0]!.map((c) => c.value)).toEqual([2.75, 1.0]); // wok 3.75 h = 15 units at 70/30 → 10.5 + 4.5 → tie goes to AM → 11 + 4
     expect(tue.coreHours).toBe(before.days[1]!.coreHours); // the day's total is unchanged
     // Every other day is exactly the same.
     for (const i of [0, 2, 3, 4, 5, 6]) expect(after.days[i]).toEqual(before.days[i]);

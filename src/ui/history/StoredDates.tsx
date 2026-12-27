@@ -21,7 +21,7 @@ export function StoredDates() {
   }, [daily]);
 
   return (
-    <section className="card" aria-labelledby="stored-title">
+    <section className="card" data-tour="stored" aria-labelledby="stored-title">
       <h2 id="stored-title">{t('history.stored.title')}</h2>
       {daily.length === 0 ? (
         <p className="muted">{t('history.stored.empty')}</p>

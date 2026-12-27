@@ -10,7 +10,7 @@ export function HistoryPage() {
   return (
     <div className="history-page">
       <h1>{t('history.title')}</h1>
-      <p className="notice notice-info">{t('history.deviceNote')}</p>
+      <p className="notice notice-info" data-tour="device">{t('history.deviceNote')}</p>
       <ImportPanel />
       <ManualEntry />
       <StoredDates />

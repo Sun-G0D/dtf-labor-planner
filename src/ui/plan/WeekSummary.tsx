@@ -5,7 +5,7 @@ import { useI18n } from '../../i18n';
 export function WeekSummary({ week }: { week: WeekView }) {
   const { t, fmt, name } = useI18n();
   return (
-    <details className="card week-summary">
+    <details className="card week-summary" data-tour="summary">
       <summary>{t('week.summary')}</summary>
       <div className="table-scroll">
         <table className="grid summary-grid">

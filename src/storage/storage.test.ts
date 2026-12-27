@@ -29,6 +29,13 @@ describe('settings', () => {
     await s.saveSettings(settings);
     expect(await s.getSettings()).toEqual(settings);
   });
+  it('settings saved before the department change are brought up to date', async () => {
+    const s = await freshStorage();
+    const d = defaultSettings();
+    const old = { id: 'restrooms-dish', name: { en: 'Restrooms & dishwashing', es: 'Baños y lavaplatos' }, pctOfSales: 1.3, placeholder: true };
+    await s.saveSettings({ ...d, sections: [old] });
+    expect((await s.getSettings()).sections.map((x) => x.id)).toEqual(['dishwashing', 'bathrooms', 'noodles']);
+  });
 });
 
 describe('sales history', () => {

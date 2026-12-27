@@ -22,7 +22,7 @@ export function DayEditor({ day, view, week }: { day: DayPlan; view: DayView; we
         <SplitField day={day} view={view} settings={week.settings} />
       </div>
 
-      <table className="grid day-grid">
+      <table className="grid day-grid" data-tour="hours">
         <caption className="sr-only">{t('grid.hoursTitle')}</caption>
         <thead>
           <tr>

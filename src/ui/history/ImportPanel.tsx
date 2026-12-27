@@ -54,7 +54,7 @@ export function ImportPanel() {
   };
 
   return (
-    <section className="card" aria-labelledby="import-title">
+    <section className="card" data-tour="import" aria-labelledby="import-title">
       <h2 id="import-title">{t('history.import.title')}</h2>
       <p className="muted">{t('history.import.help')}</p>
       <label className="btn btn-primary file-btn">
