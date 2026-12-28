@@ -58,8 +58,6 @@ export interface Formatters {
   monthYear(date: ISODate): string;
   /** Local date + time for an ISO timestamp. */
   timestamp(iso: string): string;
-  /** "4:00 PM" for hour 16 */
-  hourOfDay(hour: number): string;
 }
 
 function makeFormatters(lang: Lang): Formatters {
@@ -79,7 +77,6 @@ function makeFormatters(lang: Lang): Formatters {
   const dMed = utc({ year: 'numeric', month: 'short', day: 'numeric' });
   const monthYear = utc({ year: 'numeric', month: 'long' });
   const stamp = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
-  const hourFmt = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
   return {
     money: (n) => money.format(n),
     hours: (n) => hours.format(n),
@@ -92,7 +89,6 @@ function makeFormatters(lang: Lang): Formatters {
     dateMedium: (d) => dMed.format(isoToDate(d)),
     monthYear: (d) => monthYear.format(isoToDate(d)),
     timestamp: (iso) => stamp.format(new Date(iso)),
-    hourOfDay: (h) => hourFmt.format(new Date(Date.UTC(2000, 0, 1, h))),
   };
 }
 

@@ -4,7 +4,8 @@ import { openIdbStorage } from './idb';
 import { BackupError, backupToJson, createBackup, parseBackup, restoreBackup } from './backup';
 import { defaultSettings } from '../defaults';
 import { cellKey, newWeekPlan } from '../calc/plan';
-import { addExtra, setCell, setDaySales, setDaySplit } from '../calc/planEdits';
+import { addExtra, setCell, setDaySales } from '../calc/planEdits';
+import { amPmSettings } from '../calc/testHelpers';
 import { toDailyHistory, toHourlyHistory } from '../calc/history';
 import type { SalesRecord } from '../model';
 
@@ -103,6 +104,17 @@ describe('plans', () => {
     await s.deletePlan('2026-12-21');
     expect(await s.listPlans()).toEqual([]);
   });
+  it('settings and plans saved with AM/PM load as whole days', async () => {
+    const s = await freshStorage();
+    await s.saveSettings(amPmSettings({ hourlyRate: 27 }));
+    expect(await s.getSettings()).toEqual({ ...defaultSettings(), hourlyRate: 27 });
+    const old = newWeekPlan('2026-12-21', amPmSettings(), new Map(), new Map(), 'now');
+    await s.savePlan(setCell(old, cellKey('wok', '2026-12-21', 'pm'), 5));
+    const plan = (await s.getPlan('2026-12-21'))!;
+    expect(plan.settingsSnapshot).toEqual(defaultSettings());
+    expect(plan.cellOverrides).toEqual({ [cellKey('wok', '2026-12-21', 'day')]: 5 });
+    expect(await s.listPlans()).toEqual([plan]);
+  });
 });
 
 describe('Backup → Restore', () => {
@@ -115,8 +127,7 @@ describe('Backup → Restore', () => {
     const hourly = toHourlyHistory(await s.getHourlySales());
     let plan = newWeekPlan('2026-12-21', await s.getSettings(), daily, hourly, '2026-12-20T12:00:00Z');
     plan = setDaySales(plan, '2026-12-22', 6000);
-    plan = setDaySplit(plan, '2026-12-22', { am: 35, pm: 65 });
-    plan = setCell(plan, cellKey('wok', '2026-12-22', 'pm'), 5.5);
+    plan = setCell(plan, cellKey('wok', '2026-12-22', 'day'), 5.5);
     plan = addExtra(plan, { id: 'x1', date: '2026-12-23', hours: 4, type: 'training', sectionId: 'wok', note: 'Ana – wok' });
     await s.savePlan(plan);
     return s;

@@ -3,6 +3,7 @@ import type { DailySales, HourlyDay, ImportRecord, ISODate, SalesRecord, Setting
 import { defaultSettings } from '../defaults';
 import { groupRecordsByDate } from '../calc/history';
 import { upgradeSections } from '../calc/departments';
+import { toWholeDayPlan, toWholeDaySettings } from '../calc/wholeDay';
 import type { AppData, AppStorage, ImportResult } from './types';
 
 // IndexedDB implementation of AppStorage. Data stays in this browser on this device.
@@ -29,12 +30,12 @@ function newId(): string {
 
 /**
  * Settings saved by an older version may be missing newer fields: fill those from
- * the defaults so the app never reads `undefined`, and update the old section list.
+ * the defaults so the app never reads `undefined`, and update the old section list and AM/PM blocks.
  */
 function withDefaults(saved: Settings | undefined): Settings {
   const d = defaultSettings();
   if (!saved) return d;
-  return upgradeSections({ ...d, ...saved });
+  return toWholeDaySettings(upgradeSections({ ...d, ...saved }));
 }
 
 export async function openIdbStorage(dbName: string = DEFAULT_DB_NAME): Promise<AppStorage> {
@@ -113,9 +114,12 @@ export async function openIdbStorage(dbName: string = DEFAULT_DB_NAME): Promise<
 
     async listPlans() {
       const all = await db.getAll('plans');
-      return all.sort((a, b) => b.weekStart.localeCompare(a.weekStart));
+      return all.map(toWholeDayPlan).sort((a, b) => b.weekStart.localeCompare(a.weekStart));
     },
-    getPlan: (weekStart) => db.get('plans', weekStart),
+    async getPlan(weekStart) {
+      const plan = await db.get('plans', weekStart);
+      return plan && toWholeDayPlan(plan);
+    },
     async savePlan(plan) {
       await db.put('plans', plan);
     },

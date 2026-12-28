@@ -147,7 +147,7 @@ export function PlanPage() {
                 <span className="day-tab-name">{fmt.weekdayShort(d.date)}</span>
                 <span className="day-tab-date">{fmt.dateShort(d.date)}</span>
                 <span className="day-tab-hours">{t('common.hoursUnit', { hours: fmt.hours(d.coreHours) })}</span>
-                {(d.editedCount > 0 || d.salesEdited || d.splitEdited) && (
+                {(d.editedCount > 0 || d.salesEdited) && (
                   <span className="dot" aria-label={t('common.edited')} />
                 )}
               </button>

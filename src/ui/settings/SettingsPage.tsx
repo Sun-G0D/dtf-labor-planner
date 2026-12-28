@@ -44,7 +44,6 @@ export function SettingsPage() {
     set({ sections: next });
   };
 
-  const [am, pm] = draft.blocks;
   const sum = sectionsTotalPct(draft);
   const diff = Math.round((sum - draft.coreTargetPct) * 100) / 100;
 
@@ -105,44 +104,6 @@ export function SettingsPage() {
             max={52}
           />
         </Field>
-        {am && pm && (
-          <>
-            <Field label={t('settings.cutoff')} help={t('settings.cutoff.help')}>
-              <select
-                value={pm.startHour}
-                aria-label={t('settings.cutoff')}
-                onChange={(e) =>
-                  set({ blocks: draft.blocks.map((b) => (b.id === pm.id ? { ...b, startHour: Number(e.target.value) } : b)) })
-                }
-              >
-                {Array.from({ length: 23 }, (_, i) => i + 1).map((h) => (
-                  <option key={h} value={h}>
-                    {fmt.hourOfDay(h)}
-                  </option>
-                ))}
-              </select>
-            </Field>
-            <Field label={t('settings.defaultSplit')} error={err(`split.${am.id}`)}>
-              <div className="split-inputs">
-                <label className="split-part">
-                  <span className="split-name">{t('settings.defaultSplit.am')}</span>
-                  <NumberField
-                    value={draft.defaultSplitPct[am.id] ?? 0}
-                    label={t('settings.defaultSplit.am')}
-                    max={100}
-                    onValue={(n) => {
-                      const v = n ?? 0;
-                      set({ defaultSplitPct: { ...draft.defaultSplitPct, [am.id]: v, [pm.id]: Math.round((100 - v) * 10) / 10 } });
-                    }}
-                  />
-                </label>
-                <span className="split-part split-rest">
-                  {t('settings.defaultSplit.pm')}: {fmt.num(draft.defaultSplitPct[pm.id] ?? 0)}
-                </span>
-              </div>
-            </Field>
-          </>
-        )}
       </section>
 
       <section className="card" aria-labelledby="set-sections">

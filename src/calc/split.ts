@@ -28,6 +28,7 @@ export function suggestSplit(
   settings: Pick<Settings, 'blocks' | 'defaultSplitPct'>,
 ): SplitSuggestion {
   const blocks = settings.blocks;
+  if (blocks.length < 2) return defaultSplit(settings); // whole day: nothing to divide
   const shareSums = blocks.map(() => 0);
   let count = 0;
   for (const d of basisDates) {

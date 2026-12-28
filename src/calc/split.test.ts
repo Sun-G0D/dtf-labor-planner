@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { blockIndexForHour, suggestSplit } from './split';
-import { defaultSettings } from '../defaults';
 import { computeWeek, newWeekPlan, sumHours } from './plan';
 import { setDaySplit } from './planEdits';
-import { planWithSales } from './testHelpers';
+import { amPmSettings, planWithSales } from './testHelpers';
 
-const settings = defaultSettings();
+// The app now uses one block per day; these check the math with two.
+const settings = amPmSettings();
 
 function hours(am: number, pm: number): number[] {
   // Put AM sales at noon and PM sales at 6 PM.
@@ -66,7 +66,7 @@ describe('suggestSplit', () => {
 describe('per-day block splits', () => {
   it('splits each section-day across blocks and adds up to the day', () => {
     // $8,000 day. Wok 1.2 %: 96 / 26 = 3.69 h → 3.75 h → 40/60 → 1.50 + 2.25
-    const week = computeWeek(planWithSales([8000, 8000, 8000, 8000, 8000, 8000, 8000]));
+    const week = computeWeek(planWithSales([8000, 8000, 8000, 8000, 8000, 8000, 8000], settings));
     const mon = week.days[0]!;
     const byId = Object.fromEntries(
       settings.sections.map((s, i) => [s.id, mon.cells[i]!.map((c) => c.value)]),
@@ -85,7 +85,7 @@ describe('per-day block splits', () => {
   });
 
   it("changing one day's split changes only that day", () => {
-    const plan = planWithSales([8000, 8000, 8000, 8000, 8000, 8000, 8000]);
+    const plan = planWithSales([8000, 8000, 8000, 8000, 8000, 8000, 8000], settings);
     const before = computeWeek(plan);
     const after = computeWeek(setDaySplit(plan, '2026-12-22', { am: 70, pm: 30 }));
     const tue = after.days[1]!;
@@ -97,7 +97,7 @@ describe('per-day block splits', () => {
   });
 
   it('days can each have their own split', () => {
-    let plan = planWithSales([8000, 8000, 8000, 8000, 8000, 8000, 8000]);
+    let plan = planWithSales([8000, 8000, 8000, 8000, 8000, 8000, 8000], settings);
     plan = setDaySplit(plan, '2026-12-21', { am: 50, pm: 50 });
     plan = setDaySplit(plan, '2026-12-22', { am: 20, pm: 80 });
     const week = computeWeek(plan);

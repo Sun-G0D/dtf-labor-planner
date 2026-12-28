@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { addDays, isValidISODate, todayLocal } from '../../calc/dates';
+import { SALES_IMPORT_ENABLED } from '../../features';
 import { useI18n } from '../../i18n';
 import { useAppData } from '../AppData';
 import { useConfirm } from '../common/Confirm';
@@ -65,6 +66,7 @@ export function ManualEntry() {
         </button>
       </form>
       {error && <p className="field-error">{t('history.manual.invalid')}</p>}
+      {!SALES_IMPORT_ENABLED && <p className="muted small">{t('history.import.soon')}</p>}
     </section>
   );
 }

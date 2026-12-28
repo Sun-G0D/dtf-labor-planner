@@ -62,7 +62,7 @@ export const es: Messages = {
   'plan.print': 'Imprimir',
   'plan.resetWeek': 'Volver todas las horas a lo sugerido',
   'plan.resetWeek.confirm':
-    '¿Volver todas las horas de esta semana al número sugerido? Las ventas, los repartos y el entrenamiento/turnos extra se quedan igual.',
+    '¿Volver todas las horas de esta semana al número sugerido? Las ventas y el entrenamiento/turnos extra se quedan igual.',
   'plan.resetDay': 'Volver las horas de este día a lo sugerido',
   'plan.deletePlan': 'Borrar plan guardado',
   'plan.deletePlan.confirm': '¿Borrar el plan guardado de la semana del {date}? No se puede deshacer.',
@@ -92,25 +92,15 @@ export const es: Messages = {
   'forecast.clear': 'Borrar',
   'forecast.needed': 'Faltan ventas',
 
-  // Split
-  'split.title': 'Reparto del día',
-  'split.label': 'Parte de {block} del {day} (%)',
-  'split.basis.history.one': 'según las ventas por hora de 1 {weekday}',
-  'split.basis.history.other': 'según las ventas por hora de {count} {weekdays}',
-  'split.basis.default': 'reparto predeterminado',
-  'split.use': 'Usar sugerido ({split})',
-  'split.invalid': 'Debe estar entre 0 y 100.',
-
   // Grid
   'grid.section': 'Área',
-  'grid.dayTotal': 'Día',
+  'grid.hours': 'Horas',
   'grid.weekTotal': 'Semana',
-  'grid.cellLabel': '{section}, {block}, {day}: horas',
+  'grid.cellLabel': '{section}, {day}: horas',
   'grid.suggestedReset': 'Sugerido {hours} ↺',
   'grid.resetCell': 'Volver a lo sugerido ({hours} h)',
   'grid.editedSr': '(cambiado)',
   'grid.hoursTitle': 'Horas por área',
-  'grid.blockTotals': 'Total',
 
   // Week summary
   'week.summary': 'Resumen de la semana (horas)',
@@ -175,6 +165,7 @@ export const es: Messages = {
   'history.title': 'Historial de ventas',
   'history.deviceNote':
     'Tus datos de ventas se guardan solo en este navegador, en este aparato. Nunca se mandan a ningún lado. Para pasarlos a otro aparato, o para no perderlos si se borran los datos del navegador, usa Copia de seguridad y Restaurar aquí abajo.',
+  'history.import.soon': 'Importar archivos de ventas de Toast está en desarrollo. Por ahora, escribe los totales aquí.',
   'history.import.title': 'Importar un archivo de ventas',
   'history.import.help':
     'CSV o Excel (.xlsx) con las columnas date, hour, sales, order_type. Es un formato temporal (borrador) hasta que tengamos un archivo real de Toast.',
@@ -193,7 +184,7 @@ export const es: Messages = {
   'import.problem.badHour': 'Fila {row}: la hora "{value}" debe ser un número entero del 0 al 23.',
   'import.problem.badSales': 'Fila {row}: las ventas "{value}" no son un número.',
   'history.manual.title': 'Escribir el total de un día',
-  'history.manual.help': 'Para días que tienen total pero no archivo. El pronóstico puede usar totales por día.',
+  'history.manual.help': 'Escribe el total de ventas de cada día pasado. Agrega unas semanas, para que cada día de la semana tenga pronóstico.',
   'history.manual.date': 'Fecha',
   'history.manual.sales': 'Ventas totales (en el local + para llevar)',
   'history.manual.save': 'Guardar total',
@@ -255,11 +246,6 @@ export const es: Messages = {
   'settings.rounding': 'Redondear las horas a',
   'settings.rounding.option': '{hours} hora',
   'settings.forecastWeeks': 'El pronóstico usa el promedio de los últimos … días iguales de la semana',
-  'settings.cutoff': 'El turno PM empieza a las',
-  'settings.cutoff.help': 'AM va desde que se abre hasta justo antes de esta hora.',
-  'settings.defaultSplit': 'Reparto predeterminado, cuando no hay ventas por hora',
-  'settings.defaultSplit.am': '% AM',
-  'settings.defaultSplit.pm': '% PM (lo que queda)',
   'settings.group.sections': 'Áreas',
   'settings.sections.help': 'Qué parte de las ventas se planea para cada área de la cocina.',
   'settings.section.nameEn': 'Nombre en inglés',
@@ -336,13 +322,11 @@ export const es: Messages = {
   'tour.step.import.body':
     'La aplicación necesita ventas pasadas para calcular la semana que viene. Lo más rápido es un archivo con las ventas de cada hora.\nSi una fecha ya está guardada, el archivo nuevo la reemplaza. Nunca se cuenta dos veces.',
   'tour.step.import.task': 'Toca el botón de abajo para importar un archivo de práctica. Luego lee el mensaje verde.',
-  'tour.step.manual.title': '¿No hay archivo? Escribe el total',
-  'tour.step.manual.body':
-    'Puedes escribir un día a la vez. Un total escrito a mano ayuda a calcular las ventas, pero no cómo se reparte el día entre AM y PM.',
+  'tour.step.manual.title': 'Escribe el total de un día',
+  'tour.step.manual.body': 'La aplicación necesita ventas pasadas para calcular la semana que viene. Escribe el total de un día a la vez.\nSi una fecha ya está guardada, el total nuevo la reemplaza. Nunca se cuenta dos veces.',
   'tour.step.manual.task': 'Escribe cualquier cantidad, por ejemplo 6500, y toca [[history.manual.save]].',
   'tour.step.stored.title': 'Revisa lo que está guardado',
-  'tour.step.stored.body':
-    'Aquí están todos los días con ventas, primero los más nuevos. [[history.stored.hourly]] quiere decir que también se saben las ventas de cada hora.\nSi un día está mal, bórralo, o vuelve a escribirlo o importarlo.',
+  'tour.step.stored.body': 'Aquí están todos los días con ventas, primero los más nuevos.\nSi un día está mal, bórralo o vuelve a escribirlo.',
   'tour.step.imports.title': 'Archivos que importaste',
   'tour.step.imports.body':
     'Esta lista muestra cada archivo, las fechas que tenía y cuándo lo importaste. Mira aquí si no sabes si una semana ya está.',
@@ -357,13 +341,9 @@ export const es: Messages = {
   'tour.step.sales.body':
     'La aplicación pone el promedio de los últimos días iguales de la semana. El texto pequeño dice cuántos días usó.\n¿Día festivo o un grupo grande? Escribe tu propio número.',
   'tour.step.sales.task': 'Cambia las ventas de un día. Mira cómo cambian también sus horas.',
-  'tour.step.split.title': 'Repartir el día: AM y PM',
-  'tour.step.split.body':
-    'Esta es la parte de las horas del día que va a AM. PM recibe lo que queda. La sugerencia viene de las ventas por hora pasadas.',
-  'tour.step.split.task': 'Cambia el % de AM de un día.',
   'tour.step.hours.title': 'Horas sugeridas',
   'tour.step.hours.body':
-    'Cada fila es un área de la cocina. La aplicación sugiere horas para AM y PM según las ventas del día, el % del área y el pago por hora.\nSon horas de trabajo en total, no personas. Por ejemplo, 12 h pueden ser dos personas por 6 horas.',
+    'Cada fila es un área de la cocina. La aplicación sugiere horas según las ventas del día, el % del área y el pago por hora.\nSon horas de trabajo en total, no personas. Por ejemplo, 12 h pueden ser dos personas por 6 horas.',
   'tour.step.edit.title': 'Cambia las horas que quieras',
   'tour.step.edit.body':
     'Tú conoces mejor tu cocina. Escribe encima de cualquier número. Se pone amarillo, y solo cambia esa casilla. Los totales cambian al momento.',
@@ -402,8 +382,7 @@ export const es: Messages = {
   'tour.step.budget.body':
     '[[settings.hourlyRate]] convierte el dinero en horas. La meta base es para el horario de siempre. El límite es el tope para todo, con entrenamiento y extras.\nEl margen de aviso decide cuándo el medidor dice [[meter.status.close]].',
   'tour.step.planning.title': 'Cómo se calculan las sugerencias',
-  'tour.step.planning.body':
-    'Elige cómo se redondean las horas, cuántas semanas pasadas se promedian y a qué hora empieza PM.\nEl reparto predeterminado se usa solo cuando no hay ventas por hora.',
+  'tour.step.planning.body': 'Elige cómo se redondean las horas y cuántas semanas pasadas se promedian.',
   'tour.step.section.title': 'Áreas de la cocina',
   'tour.step.section.body':
     'Cada área tiene su nombre en los dos idiomas y su % de las ventas. Un % más grande sugiere más horas. ▲ y ▼ cambian el orden.\n[[settings.section.placeholder]] quiere decir que el % es solo un ejemplo. Pon el real.',
@@ -431,7 +410,7 @@ export const es: Messages = {
   'tour.end.title': '¡Ya conoces toda la aplicación!',
   'tour.end.body': 'Para tu primera semana real:',
   'tour.end.todo1': 'En [[nav.settings]], revisa el pago por hora y el % de cada área.',
-  'tour.end.todo2': 'En [[nav.history]], importa un archivo de ventas o escribe algunos totales por día.',
+  'tour.end.todo2': 'En [[nav.history]], escribe los totales por día de las últimas semanas.',
   'tour.end.todo3': 'En [[nav.plan]], revisa las ventas, ajusta las horas y guarda.',
   'tour.end.todo4': 'Descarga una copia de seguridad.',
   'tour.end.again': 'Puedes repetir el tutorial cuando quieras con el botón de arriba.',

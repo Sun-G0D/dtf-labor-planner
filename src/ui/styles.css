@@ -175,14 +175,9 @@ input[type='text'], input[type='date'], select {
 .dot { position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--edited-border); }
 
 .day-title { font-size: 1.05rem; margin: 0.25rem 0 0.5rem; }
-.day-fields { display: grid; grid-template-columns: 1fr; gap: 0.25rem; }
-@media (min-width: 560px) { .day-fields { grid-template-columns: 1fr 1fr; gap: 1rem; } }
+.day-editor .sales-field { max-width: 22rem; }
 .sales-field.is-missing input { border-color: var(--close); background: var(--close-bg); }
-.sales-field.is-edited input, .split-field.is-edited input { background: var(--edited); border-color: var(--edited-border); }
-.split-inputs { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-.split-part { display: inline-flex; align-items: center; gap: 0.3rem; }
-.split-part .num-input { width: 4.5rem; }
-.split-name { font-weight: 600; }
+.sales-field.is-edited input { background: var(--edited); border-color: var(--edited-border); }
 
 /* ---------- Grids ---------- */
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -205,13 +200,11 @@ input[type='text'], input[type='date'], select {
 }
 .cell-reset.is-compact { font-size: 1rem; text-decoration: none; min-height: 28px; }
 
-.week-grid { min-width: 1100px; }
+.week-grid { min-width: 820px; }
 .week-grid .day-head { text-align: center; border-left: 2px solid var(--border); }
-.week-grid .block-head { text-align: center; }
 .week-grid td { min-width: 4.2rem; }
-.week-grid .row-sales td, .week-grid .row-split td { text-align: left; border-left: 2px solid var(--border); }
-.week-grid .row-sales .field-label, .week-grid .row-split .field-label { display: none; }
-.week-grid .split-part .num-input { width: 3.6rem; }
+.week-grid .row-sales td { text-align: left; border-left: 2px solid var(--border); }
+.week-grid .row-sales .field-label { display: none; }
 .week-grid .field { margin-bottom: 0; }
 .week-grid .field-note { font-size: 0.75rem; }
 

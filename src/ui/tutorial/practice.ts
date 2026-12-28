@@ -1,7 +1,8 @@
 import { addDays, nextMonday, todayLocal, weekday } from '../../calc/dates';
-import { toDailyHistory, toHourlyHistory } from '../../calc/history';
+import { groupRecordsByDate, toDailyHistory } from '../../calc/history';
 import { newWeekPlan } from '../../calc/plan';
-import type { ISODate, SalesRecord, Settings } from '../../model';
+import { SALES_IMPORT_ENABLED } from '../../features';
+import type { DailySales, ISODate, SalesRecord, Settings } from '../../model';
 import { openIdbStorage, type AppStorage } from '../../storage';
 
 // The tutorial runs the real screens on a separate database filled with MADE-UP
@@ -15,6 +16,12 @@ const DAILY = [9500, 6000, 5800, 6200, 6800, 9000, 10500];
 const FIRST_HOUR = 11;
 const SHAPE = [7, 11, 10, 7, 5, 5, 7, 12, 12, 9, 5];
 const SHAPE_SUM = SHAPE.reduce((a, b) => a + b, 0);
+
+// Typed totals start 36 days ago. Yesterday is always left out, so the "type a total"
+// step fills a real gap; with importing on, so are the seven days in the practice file.
+const FIRST_DAY = -36;
+const DAYS_WITH_IMPORT = 28;
+const DAYS_WITHOUT_IMPORT = 35;
 
 /** Made-up hourly sales for `days` days from `from`. The same dates always give the same numbers. */
 export function practiceRecords(from: ISODate, days: number): SalesRecord[] {
@@ -39,14 +46,19 @@ export function practiceFile(today: ISODate = todayLocal()): File {
   return new File([csv.join('\n') + '\n'], PRACTICE_FILE_NAME, { type: 'text/csv' });
 }
 
-/** Start over: the kitchen's own settings, four weeks of made-up sales, and one saved plan. */
-export async function fillPractice(storage: AppStorage, settings: Settings, today: ISODate = todayLocal()): Promise<void> {
-  const now = new Date().toISOString();
-  await storage.replaceAll({ settings, daily: [], hourly: [], imports: [], plans: [] });
-  await storage.applyImport('practice-4-weeks.csv', practiceRecords(addDays(today, -36), 28), now);
-  const daily = toDailyHistory(await storage.getDailySales());
-  const hourly = toHourlyHistory(await storage.getHourlySales());
-  await storage.savePlan(newWeekPlan(addDays(nextMonday(today), -7), settings, daily, hourly, now));
+/** Start over: the kitchen's own settings, weeks of made-up daily totals, and one saved plan. */
+export async function fillPractice(
+  storage: AppStorage,
+  settings: Settings,
+  today: ISODate = todayLocal(),
+  withImport = SALES_IMPORT_ENABLED,
+): Promise<void> {
+  const records = practiceRecords(addDays(today, FIRST_DAY), withImport ? DAYS_WITH_IMPORT : DAYS_WITHOUT_IMPORT);
+  const daily = [...groupRecordsByDate(records)].map(([date, g]): DailySales => ({ date, sales: Math.round(g.total), source: 'manual' }));
+  await storage.replaceAll({ settings, daily, hourly: [], imports: [], plans: [] });
+  await storage.savePlan(
+    newWeekPlan(addDays(nextMonday(today), -7), settings, toDailyHistory(daily), new Map(), new Date().toISOString()),
+  );
 }
 
 let opened: Promise<AppStorage> | null = null;

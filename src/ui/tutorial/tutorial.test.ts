@@ -13,7 +13,8 @@ import { parseSalesFile } from '../../import/parse';
 import { openIdbStorage } from '../../storage';
 import { placeCard, visiblePart } from './placement';
 import { fillPractice, practiceFile } from './practice';
-import { CHAPTERS, STEPS, stepIndex, type TourData } from './steps';
+import { ALL_STEPS, CHAPTERS, STEPS, stepIndex, type TourData } from './steps';
+import { SALES_IMPORT_ENABLED } from '../../features';
 
 const keys = Object.keys(en) as MessageKey[];
 const TODAY = '2026-12-27';
@@ -21,10 +22,20 @@ const TODAY = '2026-12-27';
 describe('tutorial steps', () => {
   it('every step has text and every text has a step', () => {
     const withText = keys.filter((k) => /^tour\.step\.\w+\.title$/.test(k)).map((k) => k.split('.')[2]);
-    expect(STEPS.map((s) => s.id).sort()).toEqual(withText.sort());
-    for (const s of STEPS) {
+    expect(ALL_STEPS.map((s) => s.id).sort()).toEqual(withText.sort());
+    for (const s of ALL_STEPS) {
       expect(keys, s.id).toContain(`tour.step.${s.id}.body`);
       expect(keys.includes(`tour.step.${s.id}.task` as MessageKey), `${s.id} task`).toBe(s.task !== undefined);
+    }
+  });
+
+  it('does not mention importing or AM/PM while the app has neither', () => {
+    expect(STEPS.some((s) => s.importOnly)).toBe(SALES_IMPORT_ENABLED);
+    if (SALES_IMPORT_ENABLED) return;
+    const shown = keys.filter((k) => k.startsWith('tour.end.') || STEPS.some((s) => k.startsWith(`tour.step.${s.id}.`)));
+    for (const k of shown) {
+      expect(en[k], k).not.toMatch(/\b(import\w*|hourly sales|AM|PM)\b/);
+      expect(es[k], k).not.toMatch(/\b(import(a|as|ar|arlo|aste|ado)|por hora pasadas|AM|PM)\b/);
     }
   });
 
@@ -40,7 +51,7 @@ describe('tutorial steps', () => {
       .filter((f) => f.endsWith('.tsx') && !f.startsWith('tutorial'))
       .map((f) => readFileSync(join(ui, f), 'utf8'))
       .join('\n');
-    for (const s of STEPS) expect(source, s.id).toMatch(new RegExp(`data-tour=("${s.target}"|\\{[^}]*'${s.target}')`));
+    for (const s of ALL_STEPS) expect(source, s.id).toMatch(new RegExp(`data-tour=("${s.target}"|\\{[^}]*'${s.target}')`));
   });
 
   it('labels quoted as [[key]] exist, and are the same in both languages', () => {
@@ -54,9 +65,9 @@ describe('tutorial steps', () => {
 
 describe('practice data', () => {
   let n = 0;
-  async function filled(today = TODAY) {
+  async function filled(today = TODAY, withImport?: boolean) {
     const storage = await openIdbStorage(`practice-test-${++n}`);
-    await fillPractice(storage, defaultSettings(), today);
+    await fillPractice(storage, defaultSettings(), today, withImport);
     return storage;
   }
   const tourData = async (s: Awaited<ReturnType<typeof filled>>): Promise<TourData> => {
@@ -86,7 +97,7 @@ describe('practice data', () => {
   });
 
   it('the practice file imports cleanly, adds new dates, and leaves yesterday to type in', async () => {
-    const s = await filled();
+    const s = await filled(TODAY, true);
     const file = practiceFile(TODAY);
     const parsed = parseSalesFile(file.name, await file.arrayBuffer());
     if (!parsed.ok) throw new Error(JSON.stringify(parsed.problems));
@@ -98,11 +109,17 @@ describe('practice data', () => {
     expect(dates).not.toContain(addDays(TODAY, -1));
   });
 
+  it('typed totals run up to the day before yesterday when there is no import step', async () => {
+    const dates = (await (await filled(TODAY, false)).getDailySales()).map((d) => d.date);
+    expect(dates).toHaveLength(35);
+    expect(dates.at(-1)).toBe(addDays(TODAY, -2));
+  });
+
   it('starting again clears what was done last time', async () => {
     const s = await filled();
     await s.putManualDaily(addDays(TODAY, -1), 1);
     await fillPractice(s, defaultSettings(), TODAY);
-    expect((await s.getDailySales()).some((d) => d.source === 'manual')).toBe(false);
+    expect((await s.getDailySales()).some((d) => d.date === addDays(TODAY, -1))).toBe(false);
   });
 
   it('tasks notice when they are done', async () => {

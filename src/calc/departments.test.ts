@@ -63,14 +63,14 @@ describe('updating a plan made with the old departments', () => {
   const MON = '2026-12-21';
   it('keeps typed hours and extras instead of dropping them', () => {
     let plan = planWithSales([8000, 8000, 8000, 8000, 8000, 8000, 8000], oldSettings());
-    plan = setCell(plan, cellKey('restrooms-dish', MON, 'pm'), 5);
-    plan = setCell(plan, cellKey('wok', MON, 'pm'), 7);
+    plan = setCell(plan, cellKey('restrooms-dish', MON, 'day'), 5);
+    plan = setCell(plan, cellKey('wok', MON, 'day'), 7);
     plan = addExtra(plan, { id: 'x', date: MON, hours: 4, type: 'training', sectionId: 'restrooms-dish' });
     const next = refreshSuggestions(plan, defaultSettings(), new Map(), new Map());
     expect(next.cellOverrides).toEqual({
-      [cellKey('dishwashing', MON, 'pm')]: 3.75,
-      [cellKey('bathrooms', MON, 'pm')]: 1.25,
-      [cellKey('wok', MON, 'pm')]: 7,
+      [cellKey('dishwashing', MON, 'day')]: 3.75,
+      [cellKey('bathrooms', MON, 'day')]: 1.25,
+      [cellKey('wok', MON, 'day')]: 7,
     });
     expect(next.extras[0]!.sectionId).toBe('dishwashing');
     expect(computeWeek(next).editedCount).toBe(3);

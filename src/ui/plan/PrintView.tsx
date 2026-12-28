@@ -5,8 +5,7 @@ import { useI18n, type MessageKey } from '../../i18n';
 /** Shown only when printing (or saving as PDF): the full week, extras and budget, no buttons. */
 export function PrintView({ plan, week }: { plan: WeekPlan; week: WeekView }) {
   const { t, fmt, name } = useI18n();
-  const { sections, blocks } = week.settings;
-  const n = blocks.length;
+  const { sections } = week.settings;
   const last = plan.days[plan.days.length - 1]!.date;
   const sectionName = (id?: string) => {
     const s = sections.find((x) => x.id === id);
@@ -22,23 +21,20 @@ export function PrintView({ plan, week }: { plan: WeekPlan; week: WeekView }) {
       <table className="print-table">
         <thead>
           <tr>
-            <th rowSpan={2}>{t('grid.section')}</th>
+            <th>{t('grid.section')}</th>
             {week.days.map((d) => (
-              <th key={d.date} colSpan={n}>
+              <th key={d.date}>
                 {fmt.dayShort(d.date)}
               </th>
             ))}
-            <th rowSpan={2}>{t('grid.weekTotal')}</th>
-          </tr>
-          <tr>
-            {week.days.map((d) => blocks.map((b) => <th key={`${d.date}-${b.id}`}>{name(b.name)}</th>))}
+            <th>{t('grid.weekTotal')}</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <th>{t('day.sales')}</th>
             {week.days.map((d) => (
-              <td key={d.date} colSpan={n}>
+              <td key={d.date}>
                 {d.sales === null ? t('common.dash') : fmt.money(d.sales)}
               </td>
             ))}
@@ -47,24 +43,22 @@ export function PrintView({ plan, week }: { plan: WeekPlan; week: WeekView }) {
           {sections.map((s, si) => (
             <tr key={s.id}>
               <th>{name(s.name)}</th>
-              {week.days.map((d) =>
-                blocks.map((b, bi) => {
-                  const c = d.cells[si]![bi]!;
-                  return (
-                    <td key={`${d.date}-${b.id}`} className={c.edited ? 'edited' : ''}>
-                      {fmt.hours(c.value)}
-                      {c.edited ? '*' : ''}
-                    </td>
-                  );
-                }),
-              )}
+              {week.days.map((d) => {
+                const c = d.cells[si]![0]!; // one block: the whole day
+                return (
+                  <td key={d.date} className={c.edited ? 'edited' : ''}>
+                    {fmt.hours(c.value)}
+                    {c.edited ? '*' : ''}
+                  </td>
+                );
+              })}
               <td>{fmt.hours(week.sectionTotals[si]!)}</td>
             </tr>
           ))}
           <tr className="row-strong">
             <th>{t('week.core')}</th>
             {week.days.map((d) => (
-              <td key={d.date} colSpan={n}>
+              <td key={d.date}>
                 {fmt.hours(d.coreHours)}
               </td>
             ))}
@@ -73,7 +67,7 @@ export function PrintView({ plan, week }: { plan: WeekPlan; week: WeekView }) {
           <tr>
             <th>{t('week.extras')}</th>
             {week.days.map((d) => (
-              <td key={d.date} colSpan={n}>
+              <td key={d.date}>
                 {fmt.hours(d.extraHours)}
               </td>
             ))}
@@ -82,7 +76,7 @@ export function PrintView({ plan, week }: { plan: WeekPlan; week: WeekView }) {
           <tr className="row-strong">
             <th>{t('week.total')}</th>
             {week.days.map((d) => (
-              <td key={d.date} colSpan={n}>
+              <td key={d.date}>
                 {fmt.hours(d.totalHours)}
               </td>
             ))}

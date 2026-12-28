@@ -18,6 +18,7 @@ All three of test / typecheck / build must pass before committing.
 - `src/storage/` — the only code that touches IndexedDB, behind `AppStorage` (`types.ts`). Backup/restore in `backup.ts`.
 - `src/import/` — DRAFT stand-in import (CSV/xlsx: date,hour,sales,order_type). The only code that knows file layouts.
   When the real Toast export arrives, change only this folder (see README).
+- `src/features.ts` — `SALES_IMPORT_ENABLED` (off): hides the import screens and tutorial steps. Backup/Restore is separate and stays on.
 - `src/i18n/` — `en.ts` defines keys; `es.ts` is typed `Messages`, so a missing Spanish key fails the build.
   No UI text in components: always `t('key')`. Format numbers/money/dates via `fmt` (Intl, `en-US`/`es-US`).
 - `src/ui/` — screens. Plan session state (`ui/plan/session.tsx`) sits above routes so tab switches keep edits.
@@ -25,6 +26,8 @@ All three of test / typecheck / build must pass before committing.
   (`dtf-labor-planner-practice`) with made-up sales. Steps in `steps.ts` point at `data-tour="…"` markers on the screens;
   text is `tour.step.<id>.*` in the language files (`[[some.key]]` = that label in bold). **When a screen changes, update its step.**
 - `src/calc/departments.ts` — upgrades settings/plans saved before the 2026-12-27 department split.
+- `src/calc/wholeDay.ts` — a day is one block (no AM/PM since 2026-12-28); converts older settings/plans on load, totals unchanged.
+  The math still takes a list of blocks; the screens assume one.
 - `src/defaults.ts` — default settings; section %s are PLACEHOLDERS.
 
 ## Conventions

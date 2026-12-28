@@ -1,5 +1,6 @@
 import { cellKey, computeWeek } from '../../calc/plan';
 import { setCell } from '../../calc/planEdits';
+import { SALES_IMPORT_ENABLED } from '../../features';
 import type { MessageKey } from '../../i18n';
 import type { DailySales, ImportRecord, Settings, WeekPlan } from '../../model';
 import type { Route } from '../routes';
@@ -33,6 +34,8 @@ export interface TourStep {
   showMeter?: boolean;
   /** Show what each meter status means. */
   legend?: boolean;
+  /** About importing sales files: left out while that is switched off (features.ts). */
+  importOnly?: boolean;
   /** A button on the card that imports the practice file. */
   practiceFile?: boolean;
   /** Prepare the practice plan, so the step works even if earlier ones were skipped. */
@@ -52,7 +55,7 @@ function withOneEditedCell(plan: WeekPlan): WeekPlan {
   return setCell(plan, cellKey(cell.sectionId, cell.date, cell.blockId), cell.suggested + 2);
 }
 
-export const STEPS: readonly TourStep[] = [
+export const ALL_STEPS: readonly TourStep[] = [
   { id: 'nav', chapter: 'start', route: 'plan', target: 'nav', lookOnly: true },
   { id: 'lang', chapter: 'start', route: 'plan', target: 'lang' },
 
@@ -62,6 +65,7 @@ export const STEPS: readonly TourStep[] = [
     chapter: 'history',
     route: 'history',
     target: 'import',
+    importOnly: true,
     practiceFile: true,
     task: (now, start) => now.imports.length > start.imports.length,
   },
@@ -73,7 +77,7 @@ export const STEPS: readonly TourStep[] = [
     task: (now, start) => now.daily.some((d) => d.source === 'manual' && !start.daily.some((s) => s.date === d.date && s.source === 'manual' && s.sales === d.sales)),
   },
   { id: 'stored', chapter: 'history', route: 'history', target: 'stored' },
-  { id: 'imports', chapter: 'history', route: 'history', target: 'imports' },
+  { id: 'imports', chapter: 'history', route: 'history', target: 'imports', importOnly: true },
 
   { id: 'week', chapter: 'plan', route: 'plan', target: 'week' },
   { id: 'view', chapter: 'plan', route: 'plan', target: 'view' },
@@ -84,16 +88,6 @@ export const STEPS: readonly TourStep[] = [
     target: 'sales',
     task: (now, start) =>
       now.plan.days.some((d, i) => d.salesOverride !== undefined && d.salesOverride !== start.plan.days[i]!.salesOverride),
-  },
-  {
-    id: 'split',
-    chapter: 'plan',
-    route: 'plan',
-    target: 'split',
-    task: (now, start) =>
-      now.plan.days.some(
-        (d, i) => d.splitOverridePct && JSON.stringify(d.splitOverridePct) !== JSON.stringify(start.plan.days[i]!.splitOverridePct),
-      ),
   },
   { id: 'hours', chapter: 'plan', route: 'plan', target: 'hours' },
   { id: 'edit', chapter: 'plan', route: 'plan', target: 'hours', task: typedCellChanged },
@@ -138,6 +132,9 @@ export const STEPS: readonly TourStep[] = [
   { id: 'backup', chapter: 'backup', route: 'history', target: 'backup', lookOnly: true },
   { id: 'restore', chapter: 'backup', route: 'history', target: 'restore', lookOnly: true },
 ];
+
+/** The steps people see. */
+export const STEPS = ALL_STEPS.filter((s) => SALES_IMPORT_ENABLED || !s.importOnly);
 
 export const stepIndex = (id: TourStepId): number => STEPS.findIndex((s) => s.id === id);
 export const firstStepOf = (chapter: ChapterId): number => STEPS.findIndex((s) => s.chapter === chapter);

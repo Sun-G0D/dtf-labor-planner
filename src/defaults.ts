@@ -1,4 +1,5 @@
 import { bathroomsSection, DEPARTMENT_PCT, dishwashingSection, noodlesSection } from './calc/departments';
+import { wholeDayBlocks, wholeDaySplitPct } from './calc/wholeDay';
 import type { Settings } from './model';
 
 /**
@@ -16,12 +17,8 @@ export function defaultSettings(): Settings {
     warningMarginPts: 1.0,
     roundingIncrement: 0.25,
     forecastWeeks: 4,
-    blocks: [
-      { id: 'am', name: { en: 'AM', es: 'AM' }, startHour: 0 },
-      // PM starts at 16:00 (4:00 PM). AM is opening to 3:59 PM.
-      { id: 'pm', name: { en: 'PM', es: 'PM' }, startHour: 16 },
-    ],
-    defaultSplitPct: { am: 40, pm: 60 },
+    blocks: wholeDayBlocks(),
+    defaultSplitPct: wholeDaySplitPct(),
     sections: [
       // PLACEHOLDER percentages (they add up to 9.5 %).
       { id: 'wok', name: { en: 'Wok', es: 'Wok' }, pctOfSales: DEPARTMENT_PCT.wok, placeholder: true },

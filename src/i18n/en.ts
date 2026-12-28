@@ -54,7 +54,7 @@ export const en = {
   'plan.print': 'Print',
   'plan.resetWeek': 'Reset all hours to suggested',
   'plan.resetWeek.confirm':
-    'Reset every hours cell in this week to the suggested number? Sales, splits, and training/extras stay as they are.',
+    'Reset every hours cell in this week to the suggested number? Sales and training/extras stay as they are.',
   'plan.resetDay': "Reset this day's hours",
   'plan.deletePlan': 'Delete saved plan',
   'plan.deletePlan.confirm': 'Delete the saved plan for the week of {date}? This cannot be undone.',
@@ -85,25 +85,15 @@ export const en = {
   'forecast.clear': 'Clear',
   'forecast.needed': 'Needs sales',
 
-  // Split of the day
-  'split.title': 'Split of the day',
-  'split.label': '{block} share for {day} (%)',
-  'split.basis.history.one': 'from hourly sales of 1 {weekday}',
-  'split.basis.history.other': 'from hourly sales of {count} {weekdays}',
-  'split.basis.default': 'default split',
-  'split.use': 'Use suggested ({split})',
-  'split.invalid': 'Must be between 0 and 100.',
-
   // Hours grid
   'grid.section': 'Section',
-  'grid.dayTotal': 'Day',
+  'grid.hours': 'Hours',
   'grid.weekTotal': 'Week',
-  'grid.cellLabel': '{section}, {block}, {day}: hours',
+  'grid.cellLabel': '{section}, {day}: hours',
   'grid.suggestedReset': 'Suggested {hours} ↺',
   'grid.resetCell': 'Reset to suggested ({hours} h)',
   'grid.editedSr': '(edited)',
   'grid.hoursTitle': 'Hours by section',
-  'grid.blockTotals': 'Total',
 
   // Week summary
   'week.summary': 'Week summary (hours)',
@@ -168,6 +158,7 @@ export const en = {
   'history.title': 'Sales history',
   'history.deviceNote':
     'Your sales data is kept only in this browser, on this device. It is never sent anywhere. To move it to another device, or to keep it safe in case this browser’s data gets cleared, use Backup and Restore below.',
+  'history.import.soon': 'Importing sales files from Toast is under development. For now, type the totals here.',
   'history.import.title': 'Import a sales file',
   'history.import.help':
     'CSV or Excel (.xlsx) with the columns date, hour, sales, order_type. This is a temporary (draft) format until we have a real Toast export.',
@@ -185,7 +176,7 @@ export const en = {
   'import.problem.badHour': 'Row {row}: hour "{value}" must be a whole number from 0 to 23.',
   'import.problem.badSales': 'Row {row}: sales "{value}" is not a number.',
   'history.manual.title': 'Type a daily total',
-  'history.manual.help': 'For days you have a total but no file. The forecast can use daily totals.',
+  'history.manual.help': 'Type the total sales for each past day. Add a few weeks, so every day of the week gets a forecast.',
   'history.manual.date': 'Date',
   'history.manual.sales': 'Total sales (dine-in + to-go)',
   'history.manual.save': 'Save total',
@@ -245,11 +236,6 @@ export const en = {
   'settings.rounding': 'Round hours to the nearest',
   'settings.rounding.option': '{hours} hour',
   'settings.forecastWeeks': 'Forecast uses the average of the last … same weekdays',
-  'settings.cutoff': 'PM starts at',
-  'settings.cutoff.help': 'AM is from opening until just before this time.',
-  'settings.defaultSplit': 'Default split, when there is no hourly sales data',
-  'settings.defaultSplit.am': 'AM %',
-  'settings.defaultSplit.pm': 'PM % (the rest)',
   'settings.group.sections': 'Sections',
   'settings.sections.help': 'How much of sales is planned for each kitchen section.',
   'settings.section.nameEn': 'Name in English',
@@ -326,12 +312,11 @@ export const en = {
   'tour.step.import.body':
     'The app needs past sales to guess the coming week. The quickest way is a file with the sales for each hour.\nIf a date is already stored, the new file replaces it. It is never counted twice.',
   'tour.step.import.task': 'Press the button below to import a practice file. Then read the green message.',
-  'tour.step.manual.title': 'No file? Type the total',
-  'tour.step.manual.body': 'You can type one day at a time. A typed total helps guess sales, but not how the day divides between AM and PM.',
+  'tour.step.manual.title': 'Type the total for a day',
+  'tour.step.manual.body': 'The app needs past sales to guess the coming week. Type the total for one day at a time.\nIf a date is already stored, the new total replaces it. It is never counted twice.',
   'tour.step.manual.task': 'Type any amount, for example 6500, and press [[history.manual.save]].',
   'tour.step.stored.title': 'Check what is stored',
-  'tour.step.stored.body':
-    'Every day with sales is listed here, newest first. [[history.stored.hourly]] means the app also knows the sales for each hour.\nIf a day is wrong, delete it, or type or import it again.',
+  'tour.step.stored.body': 'Every day with sales is listed here, newest first.\nIf a day is wrong, delete it or type it again.',
   'tour.step.imports.title': 'Files you imported',
   'tour.step.imports.body': 'This list shows each file, the dates it covered and when you imported it. Look here if you are not sure a week is in.',
 
@@ -345,12 +330,9 @@ export const en = {
   'tour.step.sales.body':
     'The app fills in the average of the last few same weekdays. The small text says how many days it used.\nHoliday or big party? Type your own number.',
   'tour.step.sales.task': 'Change the sales for one day. Watch its hours change too.',
-  'tour.step.split.title': 'Divide the day: AM and PM',
-  'tour.step.split.body': 'This is how much of the day’s hours go to AM. PM gets the rest. The suggestion comes from past hourly sales.',
-  'tour.step.split.task': 'Change the AM % for one day.',
   'tour.step.hours.title': 'Suggested hours',
   'tour.step.hours.body':
-    'Each row is a kitchen section. The app suggests hours for AM and PM from the day’s sales, the section’s % and the hourly rate.\nThese are total hours of work, not people. For example, 12 h can be two people for 6 hours.',
+    'Each row is a kitchen section. The app suggests hours from the day’s sales, the section’s % and the hourly rate.\nThese are total hours of work, not people. For example, 12 h can be two people for 6 hours.',
   'tour.step.edit.title': 'Change any hours',
   'tour.step.edit.body':
     'You know your kitchen best. Type over any number. It turns yellow, and only that box changes. The totals update right away.',
@@ -389,8 +371,7 @@ export const en = {
   'tour.step.budget.body':
     '[[settings.hourlyRate]] turns money into hours. The core target is for the regular schedule. The ceiling is the limit for everything, with training and extras.\nThe warning margin decides when the meter says [[meter.status.close]].',
   'tour.step.planning.title': 'How the app suggests',
-  'tour.step.planning.body':
-    'Choose how hours are rounded, how many past weeks to average, and what time PM starts.\nThe default split is used only when there are no hourly sales.',
+  'tour.step.planning.body': 'Choose how hours are rounded and how many past weeks to average.',
   'tour.step.section.title': 'Kitchen sections',
   'tour.step.section.body':
     'Each section has a name in both languages and its % of sales. A bigger % means more suggested hours. ▲ and ▼ change the order.\n[[settings.section.placeholder]] means the % is only an example. Put the real one.',
@@ -418,7 +399,7 @@ export const en = {
   'tour.end.title': 'You know the whole app!',
   'tour.end.body': 'For your first real week:',
   'tour.end.todo1': 'In [[nav.settings]], check the hourly rate and the % of each section.',
-  'tour.end.todo2': 'In [[nav.history]], import a sales file or type some daily totals.',
+  'tour.end.todo2': 'In [[nav.history]], type the daily totals for the last few weeks.',
   'tour.end.todo3': 'In [[nav.plan]], check the sales, adjust the hours, and save.',
   'tour.end.todo4': 'Download a backup.',
   'tour.end.again': 'You can repeat the tutorial at any time with the button at the top.',

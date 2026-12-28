@@ -3,7 +3,7 @@
 Picks up from `PLAN.md` (approved by Evan 2026-12-20). Update this file at every stage.
 
 ## Decisions confirmed by Evan
-- Prep / Dumplings AM-PM timing: **leave to manual edits** in v1 (one split per day, all sections).
+- ~~Prep / Dumplings AM-PM timing: manual edits, one split per day.~~ Replaced 2026-12-28: no AM/PM split at all.
 - Week starts **Monday** by default (any start date can be picked).
 - **One saved plan per week**; saving again overwrites after a confirmation.
 - SheetJS installed from `cdn.sheetjs.com` (one-time, at install; recorded with an integrity hash in `package-lock.json`).
@@ -28,8 +28,19 @@ From Evan's session with a Spanish-speaking manager:
   person stopped. Offered once on an empty app; always available from the header. Real data and unsaved work are untouched.
 - Checked in Chrome: all 30 steps at desktop width (EN, then ES) and in a 375px frame (ES). Not checked on a real phone.
 
+## Changes of 2026-12-28
+Asked for by Evan, so managers can focus on the main features:
+- **No AM/PM split.** Each section has one hours box per day (plan, print, settings, tutorial). Suggested day totals are the same as before.
+  Settings and saved plans from before convert when loaded (`src/calc/wholeDay.ts`): no total changes; typed AM/PM hours
+  become one typed number (AM + PM as shown). Old backups still restore.
+- **Sales import hidden** (`SALES_IMPORT_ENABLED` in `src/features.ts`), with a one-line "under development" note under the daily-total form.
+  Days imported earlier stay stored and still count in forecasts. Backup/Restore stays: it is the only safety copy.
+- Tutorial: 27 steps (was 30); practice data is typed daily totals.
+- Checked in Chrome: an old AM/PM plan converts with the same totals; all 27 tutorial steps (EN 1000px, ES 375px); plan, history and
+  settings at 375px; print layout (print CSS on screen). Not checked on a real phone or with a real print dialog.
+
 ## Status: version 1 complete — waiting on
-1. A real Toast export (put it in `samples/real/`, never commit it) → rewrite `src/import/` only.
+1. A real Toast export (put it in `samples/real/`, never commit it) → rewrite `src/import/`, then turn on `SALES_IMPORT_ENABLED`.
 2. Net vs. gross sales confirmation from the kitchen manager.
 3. The kitchen manager's real section percentages (Settings page; placeholders are tagged).
 4. Native-speaker review of `src/i18n/es.ts` (word choices listed at the top of the file). A manager has gone through the app
@@ -48,7 +59,6 @@ From Evan's session with a Spanish-speaking manager:
 - Meter status compares in whole cents. Exactly at the ceiling = "Close"; above = "Over".
 
 ## Ideas for later (out of scope for v1)
-- Per-section AM/PM split (e.g. Prep mostly AM). Evan: manual edits for now.
 - Per-section hourly rates.
 - Hourly blocks for peak scheduling (data model already uses a list of blocks).
 - Smarter forecasting (swap `forecastDay` in `src/calc/forecast.ts`).

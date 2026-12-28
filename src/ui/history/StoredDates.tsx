@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { SALES_IMPORT_ENABLED } from '../../features';
 import { useI18n } from '../../i18n';
 import { useAppData } from '../AppData';
 import { useConfirm } from '../common/Confirm';
@@ -41,7 +42,7 @@ export function StoredDates() {
                     <span className="badge">
                       {t(d.source === 'import' ? 'history.stored.source.import' : 'history.stored.source.manual')}
                     </span>
-                    {hourlyDates.has(d.date) && <span className="badge badge-hourly">{t('history.stored.hourly')}</span>}
+                    {SALES_IMPORT_ENABLED && hourlyDates.has(d.date) && <span className="badge badge-hourly">{t('history.stored.hourly')}</span>}
                     <button
                       type="button"
                       className="btn btn-small btn-danger-outline"

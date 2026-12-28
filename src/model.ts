@@ -27,8 +27,9 @@ export interface Section {
 
 /**
  * A block of the day. A block covers the hours from its startHour up to the
- * next block's startHour (the last block runs to close). Version 1 uses two
- * blocks (AM, PM); later versions can use hourly blocks with no rewrite.
+ * next block's startHour (the last block runs to close). The app uses one block
+ * for the whole day (AM/PM until 2026-12-28, see calc/wholeDay.ts); later
+ * versions can use hourly blocks with no rewrite of the math.
  */
 export interface TimeBlock {
   id: string;
@@ -78,7 +79,7 @@ export interface HourlyRow {
   orderType?: string;
 }
 
-/** All hourly sales rows for one date, from imports only. AM/PM suggestions read only these. */
+/** All hourly sales rows for one date, from imports only. Only block splits read these, so nothing uses them while a day is one block. */
 export interface HourlyDay {
   date: ISODate;
   importId: string;
@@ -132,9 +133,9 @@ export interface DayPlan {
   forecast: Forecast;
   /** The manager's own sales number for the day, if they typed one. */
   salesOverride?: number;
-  /** The suggested AM/PM split at the time the plan was made. */
+  /** The suggested split across blocks at the time the plan was made (100 % to the whole day). */
   suggestedSplit: SplitSuggestion;
-  /** The manager's own split, if they changed it. */
+  /** The manager's own split. Only in plans saved before 2026-12-28; removed when they load. */
   splitOverridePct?: Record<string, number>;
 }
 

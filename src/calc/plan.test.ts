@@ -27,8 +27,8 @@ describe('rounding and totals add up', () => {
 
   it('day, section, block and week totals are all sums of the cells shown — even with odd manual values', () => {
     let plan = planWithSales(SALES);
-    plan = setCell(plan, cellKey('wok', MON, 'am'), 3.3);
-    plan = setCell(plan, cellKey('prep', TUE, 'pm'), 0.1);
+    plan = setCell(plan, cellKey('wok', MON, 'day'), 3.3);
+    plan = setCell(plan, cellKey('prep', TUE, 'day'), 0.1);
     plan = addExtra(plan, { id: 'x1', date: MON, hours: 0.2, type: 'training' });
     const week = computeWeek(plan);
     for (const d of week.days) {
@@ -61,7 +61,7 @@ describe('rounding and totals add up', () => {
 
 describe('editing is predictable', () => {
   const base = planWithSales(SALES);
-  const key = cellKey('dumplings', MON, 'pm');
+  const key = cellKey('dumplings', MON, 'day');
 
   it('editing a cell changes only that cell', () => {
     const before = computeWeek(base);
@@ -75,34 +75,34 @@ describe('editing is predictable', () => {
       ),
     );
     expect(changed).toEqual([key]);
-    const cell = after.days[0]!.cells[2]![1]!; // dumplings is the third section
+    const cell = after.days[0]!.cells[2]![0]!; // dumplings is the third section
     expect(cell).toMatchObject({ value: 12, edited: true });
     expect(after.editedCount).toBe(1);
   });
 
   it('reset one cell', () => {
-    const plan = setCell(setCell(base, key, 12), cellKey('wok', MON, 'am'), 1);
+    const plan = setCell(setCell(base, key, 12), cellKey('wok', MON, 'day'), 1);
     const reset = resetCell(plan, key);
-    expect(reset.cellOverrides).toEqual({ [cellKey('wok', MON, 'am')]: 1 });
+    expect(reset.cellOverrides).toEqual({ [cellKey('wok', MON, 'day')]: 1 });
   });
 
   it('reset one day keeps other days, sales and extras', () => {
     let plan = setCell(base, key, 12);
-    plan = setCell(plan, cellKey('wok', TUE, 'am'), 1);
+    plan = setCell(plan, cellKey('wok', TUE, 'day'), 1);
     plan = setDaySales(plan, MON, 4000);
     plan = addExtra(plan, { id: 'x', date: MON, hours: 2, type: 'extra' });
     const reset = resetDay(plan, MON);
-    expect(reset.cellOverrides).toEqual({ [cellKey('wok', TUE, 'am')]: 1 });
+    expect(reset.cellOverrides).toEqual({ [cellKey('wok', TUE, 'day')]: 1 });
     expect(reset.days[0]!.salesOverride).toBe(4000);
     expect(reset.extras).toHaveLength(1);
   });
 
   it('reset the whole week clears every cell edit only', () => {
     let plan = setCell(base, key, 12);
-    plan = setDaySplit(plan, MON, { am: 50, pm: 50 });
+    plan = setDaySales(plan, MON, 4000);
     const reset = resetWeek(plan);
     expect(reset.cellOverrides).toEqual({});
-    expect(reset.days[0]!.splitOverridePct).toEqual({ am: 50, pm: 50 });
+    expect(reset.days[0]!.salesOverride).toBe(4000);
     expect(computeWeek(reset).editedCount).toBe(0);
   });
 
@@ -110,7 +110,7 @@ describe('editing is predictable', () => {
     const plan = setCell(base, key, 12);
     const week = computeWeek(setDaySales(plan, MON, 20000));
     const mon = week.days[0]!;
-    expect(mon.cells[2]![1]!.value).toBe(12); // edited cell kept
+    expect(mon.cells[2]![0]!.value).toBe(12); // edited cell kept
     expect(mon.cells[0]![0]!.value).toBeGreaterThan(computeWeek(plan).days[0]!.cells[0]![0]!.value);
     expect(week.days[1]).toEqual(computeWeek(plan).days[1]); // Tuesday untouched
   });
@@ -119,7 +119,7 @@ describe('editing is predictable', () => {
     const snapshot = structuredClone(base);
     setCell(base, key, 99);
     setDaySales(base, MON, 1);
-    setDaySplit(base, MON, { am: 1, pm: 99 });
+    setDaySplit(base, MON, { day: 99 });
     addExtra(base, { id: 'y', date: MON, hours: 1, type: 'training' });
     expect(base).toEqual(snapshot);
   });
@@ -163,14 +163,14 @@ describe('saved plans keep their settings', () => {
   it('refreshing applies new settings and history but keeps manual edits', () => {
     const settings = defaultSettings();
     let plan = planWithSales(SALES, settings);
-    plan = setCell(plan, cellKey('wok', MON, 'am'), 7);
-    plan = setCell(plan, cellKey('boba', MON, 'am'), 2);
+    plan = setCell(plan, cellKey('wok', MON, 'day'), 7);
+    plan = setCell(plan, cellKey('boba', MON, 'day'), 2);
     const newer = { ...settings, hourlyRate: 30, sections: settings.sections.filter((s) => s.id !== 'boba') };
     const history = new Map([['2026-12-14', 4321]]);
     const refreshed = refreshSuggestions(plan, newer, history, new Map());
     expect(refreshed.settingsSnapshot.hourlyRate).toBe(30);
     expect(refreshed.days[0]!.forecast.sales).toBe(4321);
     expect(refreshed.days[0]!.salesOverride).toBe(5000); // typed sales kept
-    expect(refreshed.cellOverrides).toEqual({ [cellKey('wok', MON, 'am')]: 7 }); // boba is gone
+    expect(refreshed.cellOverrides).toEqual({ [cellKey('wok', MON, 'day')]: 7 }); // boba is gone
   });
 });

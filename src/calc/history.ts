@@ -7,7 +7,7 @@ export function toDailyHistory(daily: readonly DailySales[]): DailyHistory {
   return new Map(daily.map((d) => [d.date, d.sales]));
 }
 
-/** 24 hourly totals per date (all order types added together), for the AM/PM split. */
+/** 24 hourly totals per date (all order types added together), for splitting a day into blocks. */
 export function toHourlyHistory(hourly: readonly HourlyDay[]): HourlyHistory {
   const map = new Map<ISODate, number[]>();
   for (const day of hourly) {

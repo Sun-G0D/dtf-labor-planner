@@ -1,4 +1,4 @@
-import type { ForecastBasis, SplitBasis } from '../../model';
+import type { ForecastBasis } from '../../model';
 import type { MessageKey, useI18n } from '../../i18n';
 
 type I18n = ReturnType<typeof useI18n>;
@@ -11,13 +11,4 @@ export function forecastBasisText(i18n: I18n, basis: ForecastBasis): string {
     return i18n.t('forecast.basis.one', { weekday: i18n.fmt.weekdayLong(basis.dates[0]!) });
   }
   return i18n.tPlural('forecast.basis', basis.count, { weekdays });
-}
-
-export function splitBasisText(i18n: I18n, basis: SplitBasis, sampleDate: string): string {
-  if (basis.kind === 'default') return i18n.t('split.basis.default');
-  const weekdays = i18n.t(`weekday.plural.${basis.weekday}` as MessageKey);
-  return i18n.tPlural('split.basis.history', basis.count, {
-    weekday: i18n.fmt.weekdayLong(sampleDate),
-    weekdays,
-  });
 }
